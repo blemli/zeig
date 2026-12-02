@@ -12,7 +12,7 @@ knows windows 10 + 11, macos, ubuntu, zorin, mint, omarchy, android, iphone · d
 
 ## why this app is fresh and hot
 
-- one flask file, 77 lines, no database
+- one flask file, 79 lines, no database
 - no images: every desktop, wallpaper and instruction is a hand-written svg
 - one line of javascript (an ipad claims to be a mac)
 - the backend is a yaml file: `zeig.yaml` holds every link and every sentence

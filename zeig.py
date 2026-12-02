@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 import flask, flask_caching, flask_limiter, flask_limiter.util as util, logging, logli, markupsafe, pathlib, re, yaml
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 app = flask.Flask(__name__)
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)  # kamal-proxy is the one hop: rate limit per visitor, not per proxy
 logli.setup("zeig")
 cache = flask_caching.Cache(app, config={"CACHE_TYPE": "SimpleCache"})
 limiter = flask_limiter.Limiter(key_func=util.get_remote_address, app=app, storage_uri="memory://")
