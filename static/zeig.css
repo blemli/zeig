@@ -76,7 +76,7 @@ h1 b { color: var(--purple); font-weight: normal }
 
 .card h2 + *, .how summary + * { margin-top: .8rem }
 
-/* on phones the steps start folded: the tab becomes a line to tap */
+/* the steps can be folded: the tab becomes a line to tap */
 .how summary { list-style: none; cursor: pointer }
 
 .how summary::-webkit-details-marker { display: none }
@@ -333,6 +333,7 @@ footer { position: relative; width: 100%; padding-top: 2rem; overflow: clip visi
     .steps { grid-template-columns: repeat(auto-fit, minmax(38mm, 1fr)); max-width: none }
     .steps li { break-inside: avoid }
     .other, footer { display: none }
+    .how[hidden] { display: block }
     * { animation: none !important }
     .clk { opacity: 1 }
 }

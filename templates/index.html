@@ -42,7 +42,9 @@
 <li>{{ draw.code() }}<p>{{ cfg.code }}</p></li>
 </ol>
 </details>
-<script>if (matchMedia("(max-width: 34rem)").matches) document.querySelector(".how").open = false  // phones: keep the page short, the sea in reach</script>
+<script>/* the steps wait until the button is clicked */
+const how = document.querySelector(".how"); how.hidden = true
+document.querySelector(".big").addEventListener("click", () => { how.hidden = false; how.scrollIntoView({behavior: "smooth", block: "nearest"}) })</script>
 {% else %}
 <section class="card">
 <h2>welches gerät hast du?</h2>
