@@ -20,20 +20,20 @@
 <symbol id="os-android" viewBox="0 0 24 24"><path d="M4.5 18a7.5 7.5 0 0 1 15 0zM7.5 6l2 3.5M16.5 6l-2 3.5M9 14h.1M15 14h.1"/></symbol>
 <symbol id="os-iphone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 5h2"/></symbol>
 </defs></svg>
+{% macro oslinks() %}{% for k, d in cfg.desks.items() if d.menu != false %}<a href="?os={{ k }}"{% if k == key %} aria-current="true"{% endif %}><svg viewBox="0 0 24 24"><use href="#os-{{ d.icon or k }}"/></svg>{{ d.name }}</a>{% endfor %}{% endmacro %}
+<header><a class="mark" href="/"><svg viewBox="0 0 24 24"><use href="#ring"/></svg>zeig</a><a href="https://problem.li">problemli</a></header>
 <main>
 <h1><b>zeig</b> den patienten<br>anstatt ihn zu beschreiben</h1>
 {% if desk %}
-<figure class="pv{{ ' phone' if dl.phone }}">{% include "preview.svg" %}<figcaption>so sieht es bei dir etwa aus</figcaption></figure>
-<a class="big" href="{{ dl.url }}">{{ cfg.tool }} auf {{ desk.name }} installieren</a>
-{% else %}
-<p class="lost">welches gerät hast du?</p>
-{% endif %}
-<details class="other"{{ ' open' if not desk }}>
-<summary>anderes Betriebssystem</summary>
-<nav>{% for k, d in cfg.desks.items() if d.menu != false %}<a href="?os={{ k }}"{% if k == key %} aria-current="true"{% endif %}><svg viewBox="0 0 24 24"><use href="#os-{{ d.icon or k }}"/></svg>{{ d.name }}</a>{% endfor %}</nav>
-</details>
-{% if desk %}
 {% set ui = {"mac": "mac", "windows": "win"}.get(desk.dl, {"ubuntu": "gnome", "omarchy": "none"}.get(key, "win")) %}
+<section class="card">
+<figure class="pv{{ ' phone' if dl.phone }}">{% include "preview.svg" %}</figure>
+<div class="bar"><span>Diagnose: <b>{{ diagnose }}</b></span>
+<details class="other"><summary>anderes Betriebssystem</summary><nav>{{ oslinks() }}</nav></details></div>
+<a class="big" href="{{ dl.url }}">{{ cfg.tool }} auf {{ desk.name }} installieren</a>
+</section>
+<section class="card">
+<h2>so geht's</h2>
 <ol class="steps">
 {% if dl.phone %}<li>{{ draw.store() }}<p>{{ dl.store }}</p></li>
 {% else %}<li>{{ draw.find(browser, ui) }}<p>{{ cfg.browsers[browser] | replace("{file}", dl.file) }}</p></li>{% endif %}
@@ -41,21 +41,33 @@
 {% if dl.confirm %}<li>{{ draw.confirm() }}<p>{{ dl.confirm }}</p></li>{% endif %}
 <li>{{ draw.code() }}<p>{{ cfg.code }}</p></li>
 </ol>
+</section>
+{% else %}
+<section class="card">
+<h2>welches gerät hast du?</h2>
+<nav class="pick">{{ oslinks() }}</nav>
+</section>
 {% endif %}
 </main>
 <footer>
-<svg class="sea" viewBox="0 0 300 150" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
-<g transform="translate(205 62)"><g class="bop">
+<svg class="sea" viewBox="0 0 300 200" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<g transform="translate(205 62)"><circle class="hit" r="56" stroke="none"/>
+<g class="bop"><g class="dunk">
 <path d="{{ ed(circ(0, 0, 50)) }}" fill="var(--card)" stroke-width="7"/>
 <path d="{{ ed(circ(0, 0, 35.5)) }}" stroke="var(--red)" stroke-width="24" stroke-dasharray="21 34.8" stroke-linecap="butt" transform="rotate(33)"/>
 <path d="{{ ed(circ(0, 0, 50)) }}" stroke-width="7"/><path d="{{ ed(circ(0, 0, 21)) }}" fill="var(--bg)" stroke-width="7"/>
 </g></g>
+<g class="splash" stroke-width="5">{% for d in ("M-46 40l-14-16", "M-22 34l-7-22", "M0 32v-24", "M22 34l7-22", "M46 40l14-16") %}<path d="{{ ed(d) }}"/>{% endfor %}</g></g>
+<g transform="translate(70 112)"><g class="fish" stroke-width="3.5"><path d="{{ ed("M-14 0q14-12 28 0q-14 12-28 0z M-14 0l-9-7v14z", amp=0.5) }}" fill="var(--card)"/><path d="M7-2h.1"/></g></g>
 {% set wave %}M-2400 108{% for i in range(36) %}q20-16 40 0t40 0{% endfor %}{% endset %}
-<g class="wave"><path d="{{ wave }}V150H-2400z" fill="var(--bg)" stroke="none"/><path d="{{ wave }}" stroke-width="6"/></g>
+<g class="wave"><path d="{{ wave }}V200H-2400z" fill="var(--bg)" stroke="none"/><path d="{{ wave }}" stroke-width="6"/></g>
 </svg>
-<p><a href="https://problem.li">problemli</a></p>
+<details class="bottle">
+<summary title="Flaschenpost"><svg viewBox="0 0 62 34"><path d="{{ ed(rect(4, 8, 36, 18, 7), "M40 12h10v10h-10", rect(50, 13, 7, 8, 1), amp=0.5) }}"/><path d="{{ ed(rect(11, 13, 20, 8, 2), amp=0.5) }}" stroke-width="2"/></svg></summary>
+<blockquote>«{{ cfg.bottle.text }}»<cite>{{ cfg.bottle.ref }}</cite></blockquote>
+</details>
 </footer>
-{% if key in ("mac26", "mac15") %}<script>if (navigator.maxTouchPoints > 1 && !location.search) location.replace("?os=iphone")  // an ipad says it is a mac</script>{% endif %}
+{% if desk and desk.dl == "mac" %}<script>if (navigator.maxTouchPoints > 1 && !location.search) location.replace("?os=iphone")  // an ipad says it is a mac</script>{% endif %}
 <script>/* easter egg: the drawn clocks tell the real time */
 (tick = () => { const n = new Date(), t = n.toLocaleTimeString("de-CH", {hour: "2-digit", minute: "2-digit"}), d = o => n.toLocaleDateString("de-CH", o).replace(/\.$/, "") + " " + t
   const f = {t, wt: d({weekday: "short"}), dt: d({day: "numeric", month: "short"})}

@@ -41,20 +41,20 @@
 <svg class="draw" viewBox="0 0 240 160" aria-hidden="true">
 {% if os in ("android", "iphone") %}
 <path class="paper" d="{{ ed(rect(80, 20, 80, 80, 18)) }}"/><use href="#ring" x="94" y="34" width="52" height="52"/>
-<path class="paper" d="{{ ed('M150 98l12 40 9-14 16 4z') }}"/><path class="red" d="{{ ed('M190 60l14-10 M196 78h18 M186 44l6-16') }}"/>
+<path class="paper ptr" d="{{ ed('M150 98l12 40 9-14 16 4z') }}"/><path class="red clk" d="{{ ed('M190 60l14-10 M196 78h18 M186 44l6-16') }}"/>
 {% elif os == "mac" %}
 <path class="paper" d="{{ ed(rect(40, 16, 164, 124, 9)) }}"/><path d="{{ ed('M40 40h164 M53 28h.1 M64 28h.1 M75 28h.1') }}"/>
 <use href="#ring" x="98" y="58" width="50" height="50"/><text x="52" y="94" font-size="26">2×</text>
-<path class="paper" d="{{ ed('M142 96l11 36 8-12 15 3z') }}"/><path class="red" d="{{ ed('M176 70l13-9 M180 86h17 M170 56l6-15') }}"/>
+<path class="paper ptr" d="{{ ed('M142 96l11 36 8-12 15 3z') }}"/><path class="red clk" d="{{ ed('M176 70l13-9 M180 86h17 M170 56l6-15') }}"/>
 {% elif os == "linux" %}
 <path class="paper" d="{{ ed('M18 30h38l20 20v80H18z') }}"/><path d="{{ ed('M56 30v20h20') }}"/><use href="#ring" x="26" y="68" width="42" height="42"/>
 <path class="paper" d="{{ ed(rect(92, 34, 134, 104, 6)) }}"/><path d="{{ ed('M104 52h70 M104 70h92 M104 124h58') }}"/>
 <path class="go" d="{{ ed(rect(98, 84, 122, 24, 4)) }}"/>
-<path class="paper" d="{{ ed('M78 58l10 32 7-11 13 3z') }}"/><path class="red" d="{{ ed('M232 150c2-16-2-26-12-36 M218 132l2-18 17 4') }}"/>
+<path class="paper ptr" d="{{ ed('M78 58l10 32 7-11 13 3z') }}"/><path class="red" d="{{ ed('M232 150c2-16-2-26-12-36 M218 132l2-18 17 4') }}"/>
 {% else %}
 <path class="paper" d="{{ ed('M82 14h50l26 26v96H82z') }}"/><path d="{{ ed('M132 14v26h26') }}"/><use href="#ring" x="96" y="52" width="48" height="48"/>
 <text x="120" y="126" font-size="15" text-anchor="middle">.exe</text><text x="22" y="92" font-size="28">2×</text>
-<path class="paper" d="{{ ed('M150 92l12 40 9-14 16 4z') }}"/><path class="red" d="{{ ed('M190 56l14-10 M196 74h18 M186 40l6-16') }}"/>
+<path class="paper ptr" d="{{ ed('M150 92l12 40 9-14 16 4z') }}"/><path class="red clk" d="{{ ed('M190 56l14-10 M196 74h18 M186 40l6-16') }}"/>
 {% endif %}</svg>
 {% endmacro %}
 

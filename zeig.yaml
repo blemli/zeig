@@ -5,8 +5,13 @@ tool: ISL
 desks:
   win11:   {name: Windows 11, dl: windows, icon: windows}
   win10:   {name: Windows 10, dl: windows, icon: windows}
+  win7:    {name: Windows 7, dl: windows, icon: windows, menu: false}
   mac26:   {name: macOS, dl: mac, icon: mac}
   mac15:   {name: macOS Sequoia, dl: mac, icon: mac, menu: false}
+  mac14:   {name: macOS Sonoma, dl: mac, icon: mac, menu: false}
+  mac13:   {name: macOS Ventura, dl: mac, icon: mac, menu: false}
+  mac12:   {name: macOS Monterey, dl: mac, icon: mac, menu: false}
+  mac11:   {name: macOS Big Sur, dl: mac, icon: mac, menu: false}
   ubuntu:  {name: Ubuntu, dl: linux}
   zorin:   {name: Zorin, dl: linux}
   mint:    {name: Mint, dl: linux}
@@ -17,10 +22,12 @@ desks:
 # until the own ISL server exists these point at ISL's cloud
 downloads:
   windows:
+    os: Windows
     url: https://www.islonline.net/users/start/isllightclient?platform=win32
     file: ISL Light Client.exe
     start: Doppelklick auf die Datei. Sie startet direkt, ohne Installation.
   mac:
+    os: macOS
     url: https://www.islonline.net/users/start/isllightclient?platform=mac
     file: ISL Light Client.dmg
     start: Doppelklick auf die Datei, dann im Fenster nochmals auf das Symbol.
@@ -30,17 +37,26 @@ downloads:
     file: ISL_Light_Client.zip
     start: Entpacken, Rechtsklick auf die Datei → «Als Programm ausführen».
   android:
+    os: Android
     url: https://play.google.com/store/apps/details?id=com.islonline.isllight.mobile.android
     file: ISL Light
     phone: true
     store: Im Play Store auf «Installieren» tippen.
     start: Danach auf «Öffnen» tippen.
   iphone:
+    os: iOS
     url: https://apps.apple.com/app/isl-light/id427579815
     file: ISL Light
     phone: true
     store: Im App Store auf «Laden» tippen.
     start: Danach auf «Öffnen» tippen.
+
+names: {chrome: Chrome, edge: Edge, firefox: Firefox, safari: Safari}
+
+# the message in the bottle
+bottle:
+  text: Lass dich nicht vom Bösen überwinden, sondern überwinde das Böse mit Gutem.
+  ref: Römer 12,21
 
 # where the download shows up, per browser
 browsers:

@@ -14,34 +14,38 @@ BOTS = re.compile(cfg["bots"], re.I)
 BROWSERS = {"edge": "edg", "firefox": "firefox|fxios", "chrome": "chrome|crios|chromium", "safari": "safari"}
 HINT = "Sec-CH-UA-Platform-Version"  # only chromium tells the os version, and only when asked
 OPEN = ("/up", "/robots.txt", "/favicon.svg", "/zeig.svg")
+NOTICE = 25  # between info and warning, logli knows it
+logging.addLevelName(NOTICE, "NOTICE")
 app.jinja_env.globals.update(ed=edding.ed, rect=edding.rect, circ=edding.circ)
 logging.info("boot")
 
 
 def detect(ua, hint=""):
-    """user agent (+ version hint) -> (desk, browser), None where unknown"""
-    u, v = ua.lower(), int((re.findall(r"\d+", hint) or [0])[0])
-    desk = None
-    if re.search("iphone|ipad|ipod", u): desk = "iphone"
-    elif "android" in u: desk = "android"
-    elif "windows" in u: desk = "win10" if 0 < v < 13 or "windows nt 6" in u else "win11"
-    elif "mac os x" in u: desk = "mac15" if 0 < v < 26 else "mac26"
+    """user agent (+ version hint) -> (desk, browser, os version), None or "" where unknown"""
+    u, n = ua.lower(), [int(x) for x in re.findall(r"\d+", hint)] + [0, 0]
+    desk, ver = None, ""
+    if m := re.search(r"(?:iphone|ipad|ipod).*? os (\d+)_(\d+)", u): desk, ver = "iphone", "%s.%s" % m.groups()
+    elif "android" in u: desk, ver = "android", str(n[0] or "")
+    elif "windows" in u:
+        desk = "win7" if "windows nt 6.1" in u else "win10" if 0 < n[0] < 13 or "windows nt 6" in u else "win11"
+        ver = desk[3:] if n[0] or desk == "win7" else ""  # firefox can't tell 10 from 11: draw 11, claim nothing
+    elif "mac os x" in u: desk, ver = "mac%d" % (max(n[0], 11) if 0 < n[0] < 16 else 26), "%d.%d" % tuple(n[:2]) if n[0] else ""
     elif "linux" in u and "cros" not in u: desk = next((d for d in ("ubuntu", "mint", "zorin") if d in u), "ubuntu")
-    return desk, next((b for b, rx in BROWSERS.items() if re.search(rx, u)), None)
+    return desk, next((b for b, rx in BROWSERS.items() if re.search(rx, u)), None), ver
 
 
 @app.before_request
 def gate():
     ua = flask.request.user_agent.string
     if flask.request.path not in OPEN and (not ua or BOTS.search(ua)):
-        logging.warning("bot %s", ua or "-")
+        logging.log(NOTICE, "bot %s", ua or "-")
         flask.abort(403)
 
 
 @cache.memoize()
-def page(key, browser):
+def page(key, browser, diagnose):
     desk = cfg["desks"].get(key)
-    return flask.render_template("index.html", cfg=cfg, key=key, desk=desk, browser=browser or "chrome",
+    return flask.render_template("index.html", cfg=cfg, key=key, desk=desk, browser=browser or "chrome", diagnose=diagnose,
                                  dl=cfg["downloads"][desk["dl"]] if desk else None, icon=icon)
 
 
@@ -49,15 +53,27 @@ def page(key, browser):
 @limiter.limit("70/minute, 1000/hour")
 def index():
     r = flask.request
-    desk, browser = detect(r.user_agent.string, r.headers.get(HINT, ""))
-    desk = r.args.get("os") if r.args.get("os") in cfg["desks"] else desk
+    ua, lang, pick = r.user_agent.string, r.headers.get("Accept-Language", ""), r.args.get("os")
+    desk, browser, ver = detect(ua, r.headers.get(HINT, ""))
     if desk and browser:
         logging.info("%s/%s", desk, browser)
     else:
-        logging.critical("unknown client %s", r.user_agent.string)
-    resp = flask.make_response(page(desk, browser))
+        logging.critical("unknown client %s", ua)
+    if not lang.lower().startswith("de"):
+        logging.warning("language %s: %s/%s", lang or "-", desk, browser)
+    if pick in cfg["desks"] and pick != desk:
+        logging.warning("wrong guess %s, picked %s: %s", desk, pick, ua)
+        desk, ver = pick, None  # what they picked is no diagnosis: name it, claim no version
+    d = cfg["desks"].get(desk, {})
+    os = d.get("name") if ver is None else " ".join(filter(None, [cfg["downloads"][d["dl"]].get("os", d["name"]), ver])) if d else ""
+    resp = flask.make_response(page(desk, browser, ", ".join(filter(None, [os, cfg["names"].get(browser)]))))
     resp.headers.update({"Accept-CH": HINT, "Critical-CH": HINT, "Vary": "User-Agent, " + HINT})
     return resp
+
+
+@app.errorhandler(404)
+def sunk(e):
+    return flask.render_template("sunk.html"), 404
 
 
 @app.route("/robots.txt")

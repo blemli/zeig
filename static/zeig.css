@@ -22,6 +22,11 @@
 .w-win10 { --a: #1a86d8; --b: #6cc4f5; --c: #bfe8ff; --d: #0f5fae }
 .w-mac26, .w-iphone { --a: #9fd0f5; --b: #2a7de1; --c: #e8f4ff; --d: #0b4fb8 }
 .w-mac15 { --a: #f3c9a0; --b: #e2607a; --c: #7a4fd0; --d: #2f6fe0 }
+.w-mac14 { --a: #bfe3f0; --b: #7fc68a; --c: #3f9a6b; --d: #2a6f8f }
+.w-mac13 { --a: #f6b352; --b: #e8742c; --c: #f9d9a0; --d: #2a57c8 }
+.w-mac12 { --a: #f0b7d8; --b: #b05cd6; --c: #6a3fd0; --d: #2f6fe8 }
+.w-mac11 { --a: #f7c9a8; --b: #e8503a; --c: #3f6fe0; --d: #7a3fc0 }
+.w-win7 { --a: #1e7fd0; --b: #6fc0f5; --c: #bfe6ff; --d: #0f4f9e }
 .w-ubuntu { --a: #77216f; --b: #e95420; --c: #f5c6a0; --d: #2c001e }
 .w-zorin { --a: #8ec9f7; --b: #3a7bd5; --c: #d6ecff; --d: #2456a8 }
 .w-mint { --a: #e8ecea; --b: #86be43; --c: #c9d6cf; --d: #5a8f2f }
@@ -33,6 +38,10 @@
     .w-win10 { --a: #062a66; --b: #1a7fd4; --c: #7fd0ff; --d: #03112e }
     .w-mac26, .w-iphone { --a: #071a3d; --b: #0b3f9e; --c: #2f7fe6; --d: #020814 }
     .w-mac15 { --a: #1a1030; --b: #a03060; --c: #5a34b0; --d: #1f4fb0 }
+    .w-mac14 { --a: #0d1b2a; --b: #1f5a4a; --c: #2f7a5a; --d: #16405a }
+    .w-mac13 { --a: #1b1640; --b: #c2501e; --c: #e8862c; --d: #2a3fa0 }
+    .w-mac12 { --a: #1a0f33; --b: #6a2f9e; --c: #3f2a9a; --d: #1f3f9e }
+    .w-mac11 { --a: #120a2a; --b: #a0302a; --c: #2a3fa0; --d: #4a2a80 }
     .w-ubuntu { --a: #2c001e; --b: #77216f; --c: #a84a8c; --d: #12000c }
     .w-zorin { --a: #0f1c33; --b: #15539e; --c: #2a6fc0; --d: #060b16 }
     .w-mint { --a: #1d1f1e; --b: #86be43; --c: #2c3330; --d: #3d6b22 }
@@ -51,27 +60,56 @@ body {
     color: var(--fg); font: 1rem/1.4 "JetBrains Mono", monospace; text-align: center
 }
 
-main { flex: 1; width: 100%; max-width: 44rem; padding: 1.5rem 1rem 0 }
+/* hold: a masthead, then two framed cards on one column. nothing floats between them */
+header, main { width: 100%; max-width: 44rem; padding: 0 1rem }
 
-h1 { margin: 0 0 1.2rem; color: var(--ink); font-size: clamp(1.2rem, 4.5vw, 1.9rem); font-weight: normal; line-height: 1.25 }
+header { display: flex; justify-content: space-between; align-items: center; padding-block: .8rem; font-size: .85rem }
+
+header a { color: var(--ink); text-decoration: none }
+
+.mark { display: flex; align-items: center; gap: .4rem; font-size: 1.1rem }
+
+.mark svg { width: 1.5rem; height: 1.5rem }
+
+main { flex: 1 }
+
+h1 { margin: .8rem 0 1.6rem; color: var(--ink); font-size: clamp(1.2rem, 4.5vw, 1.9rem); font-weight: normal; line-height: 1.25 }
 
 h1 b { color: var(--purple); font-weight: normal }
+
+.card { position: relative; margin: 0 0 2rem; padding: 1rem; background: var(--card); border: 2px solid var(--ink); border-radius: 14px; box-shadow: 6px 6px 0 var(--ink) }
+
+/* the card's label sits on its top edge like a tab */
+.card h2 { position: absolute; top: -.85rem; left: 1rem; margin: 0; padding: 0 .6rem; background: var(--ink); color: var(--card); border-radius: 6px; font-size: .85rem; font-weight: normal; line-height: 1.6rem }
+
+.card h2 + * { margin-top: .8rem }
 
 .defs { position: absolute; width: 0; height: 0 }
 
 /* preview */
-.pv { margin: 0 auto }
+.pv { margin: 0 }
 
-.pv svg { display: block; width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 10px; font-family: system-ui, sans-serif }
+.pv svg { display: block; width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 8px; font-family: system-ui, sans-serif }
 
 .pv.phone svg { width: min(46%, 13rem); margin: 0 auto; border: 0 }
 
-.pv figcaption { margin-top: .3rem; font-size: .7rem; opacity: .7 }
+.hop { transform-box: fill-box; animation: hop .7s cubic-bezier(.3, 0, .6, 1) 1.2s 5 }
+
+.pulse { animation: pulse .7s ease-in-out 1.2s 8 alternate }
+
+@keyframes hop { 50% { transform: translateY(-15px) } }
+
+@keyframes pulse { from { opacity: .15 } }
+
+/* diagnose left, the way out right: one line under the picture */
+.bar { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: .6rem .1rem .8rem; font-size: .8rem; text-align: left }
+
+.bar b { color: var(--ink); font-weight: normal }
 
 /* the one button */
 .big {
-    display: block; margin: 1.2rem auto .6rem; padding: 1rem 1.2rem; max-width: 30rem;
-    background: var(--purple); color: var(--on-purple); border: 2px solid var(--ink); border-radius: 12px;
+    display: block; padding: 1rem 1.2rem;
+    background: var(--purple); color: var(--on-purple); border: 2px solid var(--ink); border-radius: 10px;
     box-shadow: 4px 4px 0 var(--ink); font-size: clamp(1.05rem, 4vw, 1.45rem); text-decoration: none
 }
 
@@ -79,12 +117,10 @@ h1 b { color: var(--purple); font-weight: normal }
 
 .big:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink) }
 
-.lost { font-size: 1.3rem; color: var(--ink) }
-
 /* anderes betriebssystem */
-.other { display: inline-block; position: relative; font-size: .75rem }
+.other { position: relative; flex: none }
 
-.other summary { cursor: pointer; padding: .3rem .6rem; list-style: none; text-decoration: underline dotted; opacity: .8 }
+.other summary { cursor: pointer; list-style: none; text-decoration: underline dotted }
 
 .other summary::-webkit-details-marker { display: none }
 
@@ -93,19 +129,20 @@ h1 b { color: var(--purple); font-weight: normal }
 .other[open] summary::after { content: " ▴" }
 
 .other nav {
-    position: absolute; z-index: 2; left: 50%; transform: translateX(-50%); width: max-content;
-    display: grid; grid-template-columns: 1fr 1fr; gap: .15rem; padding: .4rem; text-align: left;
+    position: absolute; z-index: 2; right: 0; top: 1.6rem; width: max-content; padding: .4rem;
     background: var(--card); border: 2px solid var(--ink); border-radius: 10px; box-shadow: 4px 4px 0 var(--ink)
 }
 
-.other a { display: flex; align-items: center; gap: .5rem; padding: .45rem .7rem; border-radius: 6px; color: var(--ink); font-size: .9rem; text-decoration: none }
+.other nav, .pick { display: grid; grid-template-columns: 1fr 1fr; gap: .15rem; text-align: left }
 
-.other a:hover, .other a[aria-current] { background: var(--purple); color: var(--on-purple) }
+.other a, .pick a { display: flex; align-items: center; gap: .5rem; padding: .45rem .7rem; border-radius: 6px; color: var(--ink); font-size: .9rem; text-decoration: none }
 
-.other a svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.other a:hover, .other a[aria-current], .pick a:hover { background: var(--purple); color: var(--on-purple) }
+
+.other a svg, .pick a svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
 
 /* how to, drawn with an edding */
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .8rem; margin: 2rem 0 0; padding: 0; list-style: none; counter-reset: s }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; counter-reset: s }
 
 .steps li { counter-increment: s; font-size: .8rem; color: var(--ink) }
 
@@ -123,20 +160,31 @@ h1 b { color: var(--purple); font-weight: normal }
 
 .draw .paper { fill: var(--card) }
 
+.steps .paper:first-child { fill: var(--bg) }
+
 .draw text { fill: var(--ink); stroke: none }
 
 .draw text.red { fill: var(--red) }
 
+/* the drawn pointer walks up and clicks */
+.ptr { animation: ptr 5s ease-in-out infinite }
+
+.clk { animation: clk 5s linear infinite }
+
+@keyframes ptr { 0%, 10% { transform: translate(40px, 30px) } 34%, 100% { transform: none } }
+
+@keyframes clk { 0%, 37% { opacity: 0 } 39%, 45% { opacity: 1 } 48%, 52% { opacity: 0 } 55%, 92% { opacity: 1 } 100% { opacity: 0 } }
+
 @media (max-width: 34rem) {
     .steps { grid-template-columns: 1fr; max-width: 17rem; margin-inline: auto }
+    .bar { flex-direction: column; gap: .3rem }
+    .other nav { right: auto; left: 0 }
 }
 
-/* the ring, bopping */
-footer { width: 100%; margin-top: 1rem; padding-top: 1.5rem; overflow: hidden; font-size: .7rem }
+/* the sea: ring, fish, flaschenpost */
+footer { position: relative; width: 100%; overflow: hidden; font-size: .7rem }
 
-footer a { color: inherit }
-
-.sea { display: block; width: 100%; height: 9.5rem; overflow: visible; color: var(--ink); fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round }
+.sea { display: block; width: 100%; height: 12.5rem; overflow: visible; color: var(--ink); fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round }
 
 .bop { transform-box: fill-box; transform-origin: center; animation: bop 6s ease-in-out infinite }
 
@@ -151,4 +199,78 @@ footer a { color: inherit }
 
 @keyframes drift { to { transform: translateX(-80px) } }
 
-@media (prefers-reduced-motion: reduce) { .bop, .wave { animation: none } }
+/* poke the ring: it dives and splashes. the still .hit catches the pointer, so the dive can't lose its hover */
+.hit { fill: transparent; pointer-events: all; cursor: pointer }
+
+.hit:hover ~ .bop .dunk { animation: dunk 1.3s cubic-bezier(.4, 0, .3, 1) }
+
+.splash path { opacity: 0 }
+
+.hit:hover ~ .splash path { animation: splash .9s .3s ease-out }
+
+@keyframes dunk {
+    35% { transform: translateY(92px) scale(.9) }
+    70% { transform: translateY(-16px) }
+    85% { transform: translateY(5px) }
+}
+
+@keyframes splash {
+    0% { opacity: 0; transform: translateY(12px) }
+    30% { opacity: 1 }
+    100% { opacity: 0; transform: translateY(-26px) }
+}
+
+/* every now and then a fish */
+.fish { opacity: 0; animation: jump 41s linear 6s infinite }
+
+@keyframes jump {
+    0%, 95% { opacity: 0; transform: translate(0, 30px) rotate(-55deg) }
+    95.3% { opacity: 1; transform: translate(0, 20px) rotate(-55deg) }
+    96.6% { transform: translate(22px, -44px) rotate(-25deg) }
+    97.3% { transform: translate(34px, -52px) rotate(0deg) }
+    98% { transform: translate(46px, -44px) rotate(25deg) }
+    99.5% { opacity: 1; transform: translate(68px, 22px) rotate(55deg) }
+    100% { opacity: 0; transform: translate(68px, 30px) rotate(55deg) }
+}
+
+/* flaschenpost: drifts along the wave, a click stops it and unrolls the note */
+.bottle summary { position: absolute; top: 5.4rem; left: -4rem; width: 3.4rem; list-style: none; cursor: pointer; animation: sail 70s linear infinite }
+
+.bottle summary::-webkit-details-marker { display: none }
+
+.bottle svg { display: block; fill: var(--card); stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; animation: rock 4s ease-in-out infinite alternate }
+
+.bottle[open] summary, .bottle[open] svg { animation-play-state: paused }
+
+.bottle blockquote {
+    position: absolute; top: .2rem; left: 50%; transform: translateX(-50%) rotate(-1.5deg); width: min(20rem, 88%); margin: 0; padding: .6rem .9rem;
+    background: var(--card); color: var(--ink); border: 2px solid var(--ink); border-radius: 3px 12px 4px 10px; box-shadow: 4px 4px 0 var(--ink); font-size: .8rem
+}
+
+.bottle cite { display: block; margin-top: .3rem; color: var(--purple); font-style: normal; font-size: .7rem }
+
+@keyframes sail { to { left: 100% } }
+
+@keyframes rock { from { transform: rotate(-16deg) } to { transform: rotate(-4deg) } }
+
+/* 404: sunk */
+.deep { margin-bottom: 1.6rem; border: 2px solid var(--ink); border-radius: 8px; background: var(--bg) }
+
+.deep .sand { fill: var(--card) }
+
+.deep .alga { stroke: var(--purple); transform-box: fill-box; transform-origin: bottom; animation: sway 5s ease-in-out infinite alternate }
+
+.deep .bub { stroke-width: 2.5; animation: rise 7s linear infinite }
+
+.deep .swim { animation: swim 26s linear infinite }
+
+@keyframes sway { from { transform: skewX(-7deg) } to { transform: skewX(7deg) } }
+
+@keyframes rise { from { transform: translateY(60px); opacity: 0 } 20% { opacity: 1 } to { transform: translateY(-90px); opacity: 0 } }
+
+@keyframes swim { from { transform: translate(-40px, 150px) } to { transform: translate(640px, 110px) } }
+
+@media (prefers-reduced-motion: reduce) {
+    .bop, .wave, .bottle summary, .bottle svg, .ptr, .clk, .hop, .pulse, .fish, .deep * { animation: none }
+    .bottle summary { left: 12% }
+}

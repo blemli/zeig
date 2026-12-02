@@ -35,24 +35,38 @@
 <g transform="translate(350 250)">{% for i in range(7) %}<ellipse rx="62" ry="190" transform="rotate({{ i * 26 - 78 }}) translate(0 -70)" fill="var(--{{ 'bcd'[i % 3] }})" opacity=".75"/>{% endfor %}</g>
 {% call win(190, 76) %}<use href="#ring" x="10" y="8" width="14" height="14"/><text x="30" y="19" font-size="10" fill="var(--wt)">zeig</text><text x="250" y="19" text-anchor="end" font-size="10" fill="var(--wt)">—   ☐   ✕</text>{% endcall %}
 <rect y="366" width="640" height="34" fill="var(--bar)"/>
-<path d="M214 374h9v9h-9zm10 0h9v9h-9zm-10 10h9v9h-9zm10 0h9v9h-9z" fill="#2f86e6"/>{{ tiles(246, 372, 5, 32) }}<use href="#ring" x="406" y="372" width="22" height="22"/><rect x="412" y="396" width="10" height="2" rx="1" fill="#2f86e6"/>
+<path d="M214 374h9v9h-9zm10 0h9v9h-9zm-10 10h9v9h-9zm10 0h9v9h-9z" fill="#2f86e6"/>{{ tiles(246, 372, 5, 32) }}<use href="#ring" x="406" y="372" width="22" height="22"/><rect class="pulse" x="412" y="396" width="10" height="2" rx="1" fill="#2f86e6"/>
 <text x="628" y="387" text-anchor="end" font-size="9" fill="var(--wt)" data-clk="t">14:07</text>
+{% elif key == "win7" %}
+<rect width="640" height="400" fill="var(--a)"/><path d="M0 300C200 200 400 380 640 220V400H0z" fill="var(--d)" opacity=".5"/><path d="M0 120C220 40 420 200 640 60" fill="none" stroke="var(--b)" stroke-width="30" opacity=".35"/>
+<g transform="translate(480 196) rotate(-6)"><path d="M-44-40q20-10 40 0v36q-20-10-40 0z" fill="#e8503a"/><path d="M2-40q20 10 40 0v36q-20 10-40 0z" fill="#7fba42"/><path d="M-44 4q20-10 40 0v36q-20-10-40 0z" fill="#3f9ae0"/><path d="M2 4q20 10 40 0v36q-20 10-40 0z" fill="#f5c33b"/></g>
+{% call win(160, 70, 7) %}<rect x=".5" y=".5" width="259" height="27" rx="7" fill="var(--b)" opacity=".55"/><use href="#ring" x="8" y="6" width="14" height="14"/><text x="28" y="18" font-size="10" fill="var(--wt)">zeig</text><rect x="222" y="1" width="32" height="16" rx="3" fill="#d9432f"/><text x="238" y="13" text-anchor="middle" font-size="10" fill="#fff">✕</text>{% endcall %}
+<rect y="364" width="640" height="36" fill="var(--d)" opacity=".8"/><circle cx="22" cy="382" r="15" fill="var(--b)" stroke="#fff" stroke-opacity=".6"/>{{ tiles(52, 370, 3, 34, 0, 24) }}<rect class="pulse" x="152" y="366" width="32" height="32" rx="3" fill="#fff" opacity=".25"/><use href="#ring" x="156" y="370" width="24" height="24"/>
+<text x="628" y="386" text-anchor="end" font-size="9" fill="#fff" data-clk="t">14:07</text>
 {% elif key == "win10" %}
 <rect width="640" height="400" fill="var(--a)"/><path d="M640 0 300 190 640 400z" fill="var(--b)" opacity=".35"/>
 <path d="M340 130l70-14v64h-70zm78-16 96-18v84h-96zm-78 78h70v64l-70-14zm78 0h96v84l-96-18z" fill="var(--c)" opacity=".85"/><path d="M0 400 300 190 0 60z" fill="var(--d)" opacity=".35"/>
 {% call win(150, 70, 0) %}<rect x=".5" y=".5" width="259" height="26" fill="var(--bar)"/><use href="#ring" x="8" y="6" width="14" height="14"/><text x="28" y="18" font-size="10" fill="var(--wt)">zeig</text><text x="250" y="18" text-anchor="end" font-size="10" fill="var(--wt)">—   ☐   ✕</text>{% endcall %}
 <rect y="368" width="640" height="32" fill="#101318"/>
-<path d="M10 377h7v7h-7zm8 0h7v7h-7zm-8 8h7v7h-7zm8 0h7v7h-7z" fill="#fff"/><rect x="38" y="373" width="130" height="22" fill="#ffffff30"/>{{ tiles(180, 374, 3, 30, 0, 20) }}<use href="#ring" x="270" y="374" width="20" height="20"/><rect x="266" y="397" width="28" height="2" fill="#6cc4f5"/>
+<path d="M10 377h7v7h-7zm8 0h7v7h-7zm-8 8h7v7h-7zm8 0h7v7h-7z" fill="#fff"/><rect x="38" y="373" width="130" height="22" fill="#ffffff30"/>{{ tiles(180, 374, 3, 30, 0, 20) }}<use href="#ring" x="270" y="374" width="20" height="20"/><rect class="pulse" x="266" y="397" width="28" height="2" fill="#6cc4f5"/>
 <text x="628" y="388" text-anchor="end" font-size="9" fill="#fff" data-clk="t">14:07</text>
-{% elif key in ("mac26", "mac15") %}
-{% if key == "mac26" %}
-<rect width="640" height="400" fill="var(--a)"/><path d="M0 150c160-120 300 90 640-60v310H0z" fill="var(--b)"/><path d="M0 230c200-90 380 80 640-40v210H0z" fill="var(--d)" opacity=".8"/><path d="M0 120c180-90 330 70 640-70" fill="none" stroke="var(--c)" stroke-width="26" opacity=".45"/>
-{% else %}
+{% elif desk.dl == "mac" %}
+{% if key == "mac15" %}
 <rect width="640" height="400" fill="var(--a)"/>{% for i in range(6) %}<circle cx="60" cy="430" r="{{ 520 - i * 80 }}" fill="var(--{{ 'bcd'[i % 3] }})" opacity=".8"/>{% endfor %}
+{% elif key == "mac14" %}
+<rect width="640" height="400" fill="var(--a)"/><path d="M0 210c120-70 230 40 360-20s190-60 280-10v220H0z" fill="var(--b)"/><path d="M0 280c150-60 260 30 400-30s170-20 240 10v140H0z" fill="var(--c)"/><path d="M0 340c170-50 300 30 440-10s140-10 200 0v70H0z" fill="var(--d)"/>
+{% elif key == "mac13" %}
+<rect width="640" height="400" fill="var(--a)"/><g transform="translate(300 470)">{% for i in range(5) %}<ellipse rx="120" ry="400" transform="rotate({{ i * 34 - 68 }}) translate(0 -160)" fill="var(--{{ 'bcdbc'[i] }})" opacity=".85"/>{% endfor %}</g>
+{% elif key == "mac12" %}
+<rect width="640" height="400" fill="var(--a)"/><path d="M-40 400C120 300 200 120 420-40H700V400z" fill="var(--b)"/><path d="M120 400C260 320 360 180 560-40H700V400z" fill="var(--c)"/><path d="M330 400C440 330 520 220 660 60V400z" fill="var(--d)"/>
+{% elif key == "mac11" %}
+<rect width="640" height="400" fill="var(--a)"/><path d="M0 140c180-90 300 110 640-40v300H0z" fill="var(--b)"/><path d="M0 230c220-110 330 90 640-20v190H0z" fill="var(--d)"/><path d="M0 310c240-90 380 70 640-10v100H0z" fill="var(--c)"/>
+{% else %}
+<rect width="640" height="400" fill="var(--a)"/><path d="M0 150c160-120 300 90 640-60v310H0z" fill="var(--b)"/><path d="M0 230c200-90 380 80 640-40v210H0z" fill="var(--d)" opacity=".8"/><path d="M0 120c180-90 330 70 640-70" fill="none" stroke="var(--c)" stroke-width="26" opacity=".45"/>
 {% endif %}
 <rect width="640" height="18" fill="var(--bar)"/><circle cx="14" cy="9" r="4" fill="var(--wt)"/><text x="28" y="13" font-size="10" font-weight="bold" fill="var(--wt)">zeig</text><text x="628" y="13" text-anchor="end" font-size="9" fill="var(--wt)" data-clk="wt">Mi. 14:07</text>
 {% call win(190, 70, 12) %}<circle cx="16" cy="15" r="5" fill="#ff5f57"/><circle cx="32" cy="15" r="5" fill="#febc2e"/><circle cx="48" cy="15" r="5" fill="#28c840"/>{% endcall %}
-<rect x="176" y="352" width="288" height="40" rx="14" fill="var(--bar)"/>{{ tiles(188, 360, 7, 33, 0, 24) }}<use href="#ring" x="426" y="359" width="26" height="26"/><circle cx="439" cy="389" r="1.5" fill="var(--wt)"/>
+<rect x="176" y="352" width="288" height="40" rx="14" fill="var(--bar)"/>{{ tiles(188, 360, 7, 33, 0, 24) }}<use class="hop" href="#ring" x="426" y="359" width="26" height="26"/><circle cx="439" cy="389" r="1.5" fill="var(--wt)"/>
 {% elif key == "ubuntu" %}
 <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--a)"/><stop offset="1" stop-color="var(--b)"/></linearGradient>
 <rect width="640" height="400" fill="url(#g)"/><g fill="none" stroke="var(--c)" stroke-width="3" opacity=".45"><circle cx="400" cy="210" r="120"/><circle cx="400" cy="210" r="76"/><path d="M400 90l104 180H296z"/></g><path d="M0 400V250l200 150z" fill="var(--d)" opacity=".5"/>
@@ -63,7 +77,7 @@
 <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--a)"/><stop offset="1" stop-color="var(--b)"/></linearGradient>
 <rect width="640" height="400" fill="url(#g)"/><path d="M0 400 260 120 520 400z" fill="var(--c)" opacity=".3"/><path d="M240 400 500 170 640 300v100z" fill="var(--d)" opacity=".45"/>
 {% call win(190, 66, 9) %}<text x="14" y="19" font-size="10" font-weight="bold" fill="var(--wt)">zeig</text><text x="250" y="19" text-anchor="end" font-size="10" fill="var(--wt)">—   ☐   ✕</text>{% endcall %}
-<rect y="362" width="640" height="38" fill="var(--bar)"/><rect x="8" y="368" width="26" height="26" rx="6" fill="#15a6f0"/><path d="M15 375h12l-12 12h12" fill="none" stroke="#fff" stroke-width="2.5"/>{{ tiles(46, 369, 4, 32, 0, 24) }}<use href="#ring" x="174" y="368" width="26" height="26"/><rect x="180" y="396" width="14" height="2" rx="1" fill="#15a6f0"/>
+<rect y="362" width="640" height="38" fill="var(--bar)"/><rect x="8" y="368" width="26" height="26" rx="6" fill="#15a6f0"/><path d="M15 375h12l-12 12h12" fill="none" stroke="#fff" stroke-width="2.5"/>{{ tiles(46, 369, 4, 32, 0, 24) }}<use href="#ring" x="174" y="368" width="26" height="26"/><rect class="pulse" x="180" y="396" width="14" height="2" rx="1" fill="#15a6f0"/>
 <text x="628" y="385" text-anchor="end" font-size="9" fill="var(--wt)" data-clk="t">14:07</text>
 {% elif key == "mint" %}
 <rect width="640" height="400" fill="var(--a)"/><circle cx="460" cy="150" r="230" fill="var(--c)"/><path d="M0 330 640 90v60L0 400z" fill="var(--b)" opacity=".5"/><path d="M0 400 640 190v40L200 400z" fill="var(--d)" opacity=".5"/>

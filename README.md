@@ -8,11 +8,11 @@ Stephan says "geh auf [zeig.problem.li](https://zeig.problem.li)" over the phone
 
 ## features
 
-knows windows 10 + 11, macos, ubuntu, zorin, mint, omarchy, android, iphone · draws your desktop with the tool on it, in your light or dark · one big button · *anderes Betriebssystem* for when the guess is wrong · install steps drawn with an edding, per browser · a rescue ring that bops · an easter egg · bots and agents get a 403 · a client nobody recognises is logged as critical · mobile friendly · dark mode
+knows windows 7, 10 + 11, macos from big sur to tahoe, ubuntu, zorin, mint, omarchy, android, iphone · draws your desktop with the tool on it, in your light or dark · one big button · *anderes Betriebssystem* for when the guess is wrong · install steps drawn with an edding, per browser · *Diagnose*: what it found, with the os version if the browser admits it · a rescue ring that bops, and dives when poked · a flaschenpost · now and then a fish · a sunk 404 · an easter egg · bots and agents get a 403 · a client nobody recognises is logged as critical, a wrong guess or a non-german visitor as warning · mobile friendly · dark mode
 
 ## why this app is fresh and hot
 
-- one flask file, 80 lines, no database
+- one flask file, 96 lines, no database
 - no images: every desktop, wallpaper and instruction is a hand-written svg
 - `edding.py` wobbles every line on the server, so firefox and safari draw the same hand
 - javascript only for an ipad claiming to be a mac, and for the easter egg
