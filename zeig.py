@@ -73,6 +73,7 @@ def index():
 
 
 @app.errorhandler(404)
+@cache.cached(key_prefix="sunk")  # drawn once: a 404 has no rate limit
 def sunk(e):
     return flask.render_template("sunk.html"), 404
 

@@ -8,14 +8,14 @@ Stephan says "geh auf [zeig.problem.li](https://zeig.problem.li)" over the phone
 
 ## features
 
-knows windows 7, 10 + 11, macos from big sur to tahoe, ubuntu, zorin, mint, omarchy, android, iphone · draws your desktop with the tool on it, in your light or dark · one big button · *anderes Betriebssystem* for when the guess is wrong · install steps drawn with an edding, per browser · *Diagnose*: what it found, with the os version if the browser admits it · a rescue ring that bops, and dives when poked · a flaschenpost · now and then a fish · a sunk 404 · the footer counts its own lines · print mode: one sheet to put next to the keyboard · an easter egg · bots and agents get a 403 · a client nobody recognises is logged as critical, a wrong guess or a non-german visitor as warning · mobile friendly · dark mode
+knows windows 7, 10 + 11, macos from big sur to tahoe, ubuntu, zorin, mint, omarchy, android, iphone · draws your desktop with the tool on it, in your light or dark · one big button, the steps show up once it is clicked · *anderes Betriebssystem* for when the guess is wrong · install steps drawn with an edding, per browser · *Diagnose*: what it found, with the os version if the browser admits it · a rescue ring that bops, and dives when poked · a flaschenpost · now and then a fish · after hours the sea lies flat and the ring sleeps · a sunk 404 · the footer counts its own lines · print mode: one sheet to put next to the keyboard · an easter egg · bots and agents get a 403 · a client nobody recognises is logged as critical, a wrong guess or a non-german visitor as warning · mobile friendly · dark mode
 
 ## why this app is fresh and hot
 
-- one flask file, 97 lines, no database
+- one flask file, 98 lines, no database
 - no images: every desktop, wallpaper and instruction is a hand-written svg
 - `edding.py` wobbles every line on the server, so firefox and safari draw the same hand
-- javascript only for an ipad claiming to be a mac, and for the easter egg
+- javascript only in one-liners: an ipad claiming to be a mac, steps that wait for the click, the sleeping sea, the easter egg. without it the page still works
 - the backend is a yaml file: `zeig.yaml` holds every link and every sentence
 - os version without asking the user: chromium is told to send it (`Critical-CH`)
 - lossy udp logging to logli, rate-limited, cached per desktop + browser
