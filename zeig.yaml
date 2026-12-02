@@ -23,7 +23,8 @@ downloads:
   mac:
     url: https://www.islonline.net/users/start/isllightclient?platform=mac
     file: ISL Light Client.dmg
-    start: Doppelklick auf die Datei, dann im Fenster nochmals auf das Symbol. Auf «Öffnen» klicken.
+    start: Doppelklick auf die Datei, dann im Fenster nochmals auf das Symbol.
+    confirm: macOS fragt nach, ob du die App wirklich öffnen willst. Auf «Öffnen» klicken.
   linux:
     url: https://www.islonline.net/users/start/isllightclient?platform=linux64
     file: ISL_Light_Client.zip

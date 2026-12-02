@@ -43,11 +43,9 @@
 <path class="paper" d="{{ ed(rect(80, 20, 80, 80, 18)) }}"/><use href="#ring" x="94" y="34" width="52" height="52"/>
 <path class="paper" d="{{ ed('M150 98l12 40 9-14 16 4z') }}"/><path class="red" d="{{ ed('M190 60l14-10 M196 78h18 M186 44l6-16') }}"/>
 {% elif os == "mac" %}
-<path class="paper" d="{{ ed(rect(14, 12, 150, 106, 9)) }}"/><path d="{{ ed('M14 34h150 M26 23h.1 M37 23h.1 M48 23h.1') }}"/>
-<use href="#ring" x="66" y="46" width="46" height="46"/><text x="24" y="80" font-size="24">2×</text>
-<path class="paper" d="{{ ed('M106 82l10 32 7-11 13 3z') }}"/>
-<path class="paper" d="{{ ed(rect(118, 98, 112, 54, 8)) }}"/><path d="{{ ed('M130 112h66', rect(128, 126, 40, 16, 8)) }}"/>
-<path class="go" d="{{ ed(rect(176, 126, 44, 16, 8)) }}"/><path class="red" d="{{ ed('M226 64c4 18-4 38-18 54 M205 100l3 18 17-6') }}"/>
+<path class="paper" d="{{ ed(rect(40, 16, 164, 124, 9)) }}"/><path d="{{ ed('M40 40h164 M53 28h.1 M64 28h.1 M75 28h.1') }}"/>
+<use href="#ring" x="98" y="58" width="50" height="50"/><text x="52" y="94" font-size="26">2×</text>
+<path class="paper" d="{{ ed('M142 96l11 36 8-12 15 3z') }}"/><path class="red" d="{{ ed('M176 70l13-9 M180 86h17 M170 56l6-15') }}"/>
 {% elif os == "linux" %}
 <path class="paper" d="{{ ed('M18 30h38l20 20v80H18z') }}"/><path d="{{ ed('M56 30v20h20') }}"/><use href="#ring" x="26" y="68" width="42" height="42"/>
 <path class="paper" d="{{ ed(rect(92, 34, 134, 104, 6)) }}"/><path d="{{ ed('M104 52h70 M104 70h92 M104 124h58') }}"/>
@@ -58,6 +56,14 @@
 <text x="120" y="126" font-size="15" text-anchor="middle">.exe</text><text x="22" y="92" font-size="28">2×</text>
 <path class="paper" d="{{ ed('M150 92l12 40 9-14 16 4z') }}"/><path class="red" d="{{ ed('M190 56l14-10 M196 74h18 M186 40l6-16') }}"/>
 {% endif %}</svg>
+{% endmacro %}
+
+{% macro confirm() %}
+<svg class="draw" viewBox="0 0 240 160" aria-hidden="true">
+<path class="paper" d="{{ ed(rect(62, 4, 116, 152, 12)) }}"/>
+<path d="{{ ed('M106 32l14-13 14 13v16h-28z', circ(120, 37, 4.5), 'M76 60h88 M76 69h64', rect(76, 79, 8, 8, 1), 'M90 83h58', rect(74, 116, 92, 14, 7), rect(74, 135, 92, 14, 7)) }}"/>
+<path class="go" d="{{ ed(rect(74, 97, 92, 14, 7)) }}"/>
+<path class="red" d="{{ ed('M12 66c8 20 24 32 50 37 M46 91l17 12-13 15') }}"/></svg>
 {% endmacro %}
 
 {% macro code() %}
