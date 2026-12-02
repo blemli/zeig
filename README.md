@@ -12,7 +12,7 @@ knows windows 10 + 11, macos, ubuntu, zorin, mint, omarchy, android, iphone · d
 
 ## why this app is fresh and hot
 
-- one flask file, 81 lines, no database
+- one flask file, 80 lines, no database
 - no images: every desktop, wallpaper and instruction is a hand-written svg
 - `edding.py` wobbles every line on the server, so firefox and safari draw the same hand
 - javascript only for an ipad claiming to be a mac, and for the easter egg
