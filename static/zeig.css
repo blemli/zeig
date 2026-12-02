@@ -234,7 +234,7 @@ footer { position: relative; width: 100%; padding-top: 2rem; overflow: clip visi
 
 .bottle summary::-webkit-details-marker { display: none }
 
-.bottle svg { display: block; fill: var(--card); stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; animation: rock 2.3s ease-in-out infinite alternate }
+.bottle svg { display: block; fill: var(--card); stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; animation: rock 3s ease-in-out infinite alternate }
 
 .bottle[open] summary, .bottle[open] svg { animation-play-state: paused }
 
@@ -248,7 +248,7 @@ footer { position: relative; width: 100%; padding-top: 2rem; overflow: clip visi
 /* 70s to cross, then the sea is empty for a while */
 @keyframes sail { 47%, 100% { left: 100% } }
 
-@keyframes rock { from { transform: translateY(-9px) rotate(-80deg) } to { transform: translateY(10px) rotate(-56deg) } }
+@keyframes rock { from { transform: translateY(-5px) rotate(-73deg) } to { transform: translateY(6px) rotate(-63deg) } }
 
 .by { position: absolute; z-index: 2; bottom: .5rem; left: 50%; transform: translateX(-50%); color: var(--ink); opacity: .6; text-decoration: none }
 
