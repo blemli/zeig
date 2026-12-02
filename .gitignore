@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+*.sqlite
+*.db
+# vectors only
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.ico
+*.webp
+.playwright-mcp/

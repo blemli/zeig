@@ -1,0 +1,54 @@
+# what zeig hands out. swap the backend here, nowhere else.
+tool: ISL
+
+# ui = which desktop gets drawn, dl = which download, icon = glyph in the dropdown
+desks:
+  win11:   {name: Windows 11, dl: windows, icon: windows}
+  win10:   {name: Windows 10, dl: windows, icon: windows}
+  mac26:   {name: macOS, dl: mac, icon: mac}
+  mac15:   {name: macOS Sequoia, dl: mac, icon: mac, menu: false}
+  ubuntu:  {name: Ubuntu, dl: linux}
+  zorin:   {name: Zorin, dl: linux}
+  mint:    {name: Mint, dl: linux}
+  omarchy: {name: Omarchy, dl: linux}
+  android: {name: Android, dl: android}
+  iphone:  {name: iPhone, dl: iphone}
+
+# until the own ISL server exists these point at ISL's cloud
+downloads:
+  windows:
+    url: https://www.islonline.net/users/start/isllightclient?platform=win32
+    file: ISL Light Client.exe
+    start: Doppelklick auf die Datei. Sie startet direkt, ohne Installation.
+  mac:
+    url: https://www.islonline.net/users/start/isllightclient?platform=mac
+    file: ISL Light Client.dmg
+    start: Doppelklick auf die Datei, dann im Fenster nochmals auf das Symbol. Auf «Öffnen» klicken.
+  linux:
+    url: https://www.islonline.net/users/start/isllightclient?platform=linux64
+    file: ISL_Light_Client.zip
+    start: Entpacken, Rechtsklick auf die Datei → «Als Programm ausführen».
+  android:
+    url: https://play.google.com/store/apps/details?id=com.islonline.isllight.mobile.android
+    file: ISL Light
+    phone: true
+    store: Im Play Store auf «Installieren» tippen.
+    start: Danach auf «Öffnen» tippen.
+  iphone:
+    url: https://apps.apple.com/app/isl-light/id427579815
+    file: ISL Light
+    phone: true
+    store: Im App Store auf «Laden» tippen.
+    start: Danach auf «Öffnen» tippen.
+
+# where the download shows up, per browser
+browsers:
+  chrome: Oben rechts im Fenster erscheint der Download. Klick auf «{file}».
+  edge: Oben rechts erscheint «Downloads». Klick auf «Datei öffnen».
+  firefox: Oben rechts auf den Pfeil klicken, dann auf «{file}».
+  safari: Oben rechts auf den Pfeil im Kreis klicken, dann auf «{file}».
+
+code: Den Code eingeben, den dir Stephan am Telefon sagt.
+
+# user agents that get a 403
+bots: "bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|slack|discord|embedly|gpt|claude|anthropic|openai|perplexity|bytespider|curl|wget|python|httpx|aiohttp|go-http|java/|okhttp|node-fetch|undici|axios|headless|phantom|selenium|playwright|puppeteer|lighthouse|scrapy|libwww"

@@ -1,0 +1,11 @@
+.git
+.venv
+.kamal
+.env
+__pycache__
+*.sqlite
+*.db
+README.md
+.playwright-mcp
+gig
+UNLICENSE

@@ -1,0 +1,152 @@
+/* zeig: the problemli look (triff, drop, up). light by default, dark when the system is */
+@font-face { font-family: "JetBrains Mono"; src: url(JetBrainsMono-Regular.woff2) format("woff2"); font-display: swap }
+
+:root {
+    color-scheme: light dark;
+    --bg: #f9f9f9; --stripe: #efefef; --fg: #444; --ink: #111; --purple: #8c1ac4; --on-purple: #fff;
+    --card: #fff; --line: #ccc; --red: #e01b24;
+    /* the drawn desktop */
+    --win: #fbfbfb; --wt: #222; --bar: #ffffffb0; --mut: #c4c4c4; --tile: #ffffffcc
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #1a1a1a; --stripe: #2a2a2a; --fg: #e0e0e0; --ink: #f0f0f0; --purple: #bd5eff; --on-purple: #1a1a1a;
+        --card: #2a2a2a; --line: #444; --red: #ff4a52;
+        --win: #2a2a2e; --wt: #eee; --bar: #18181cb0; --mut: #5a5a60; --tile: #ffffff30
+    }
+}
+
+/* wallpapers: four colours each, my own approximations of the defaults */
+.w-win11 { --a: #d5e9fa; --b: #7cc0f7; --c: #2f86e6; --d: #1055c8 }
+.w-win10 { --a: #1a86d8; --b: #6cc4f5; --c: #bfe8ff; --d: #0f5fae }
+.w-mac26, .w-iphone { --a: #9fd0f5; --b: #2a7de1; --c: #e8f4ff; --d: #0b4fb8 }
+.w-mac15 { --a: #f3c9a0; --b: #e2607a; --c: #7a4fd0; --d: #2f6fe0 }
+.w-ubuntu { --a: #77216f; --b: #e95420; --c: #f5c6a0; --d: #2c001e }
+.w-zorin { --a: #8ec9f7; --b: #3a7bd5; --c: #d6ecff; --d: #2456a8 }
+.w-mint { --a: #e8ecea; --b: #86be43; --c: #c9d6cf; --d: #5a8f2f }
+.w-omarchy { --a: #eff1f5; --b: #8839ef; --c: #ccd0da; --d: #1e66f5 }
+.w-android { --a: #f3edf7; --b: #d0bcff; --c: #ffd8e4; --d: #b8e0d2 }
+
+@media (prefers-color-scheme: dark) {
+    .w-win11 { --a: #05070f; --b: #0a2f8f; --c: #1560d8; --d: #49a0ff }
+    .w-win10 { --a: #062a66; --b: #1a7fd4; --c: #7fd0ff; --d: #03112e }
+    .w-mac26, .w-iphone { --a: #071a3d; --b: #0b3f9e; --c: #2f7fe6; --d: #020814 }
+    .w-mac15 { --a: #1a1030; --b: #a03060; --c: #5a34b0; --d: #1f4fb0 }
+    .w-ubuntu { --a: #2c001e; --b: #77216f; --c: #a84a8c; --d: #12000c }
+    .w-zorin { --a: #0f1c33; --b: #15539e; --c: #2a6fc0; --d: #060b16 }
+    .w-mint { --a: #1d1f1e; --b: #86be43; --c: #2c3330; --d: #3d6b22 }
+    .w-omarchy { --a: #1a1b26; --b: #7aa2f7; --c: #24283b; --d: #bb9af7 }
+    .w-android { --a: #1c1b1f; --b: #4f378b; --c: #633b48; --d: #1f4d40 }
+}
+
+* { box-sizing: border-box }
+
+html, body { margin: 0 }
+
+body {
+    display: flex; flex-direction: column; align-items: center; min-height: 100dvh;
+    background-color: var(--bg); background-size: 10px 10px;
+    background-image: repeating-linear-gradient(45deg, var(--stripe) 0, var(--stripe) 1px, var(--bg) 0, var(--bg) 50%);
+    color: var(--fg); font: 1rem/1.4 "JetBrains Mono", monospace; text-align: center
+}
+
+main { flex: 1; width: 100%; max-width: 44rem; padding: 1.5rem 1rem 0 }
+
+h1 { margin: 0 0 1.2rem; color: var(--ink); font-size: clamp(1.2rem, 4.5vw, 1.9rem); font-weight: normal; line-height: 1.25 }
+
+h1 b { color: var(--purple); font-weight: normal }
+
+.defs { position: absolute; width: 0; height: 0 }
+
+.ed { filter: url(#ed) }
+
+/* preview */
+.pv { margin: 0 auto }
+
+.pv svg { display: block; width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 10px; font-family: system-ui, sans-serif }
+
+.pv.phone svg { width: min(46%, 13rem); margin: 0 auto; border: 0 }
+
+.pv figcaption { margin-top: .3rem; font-size: .7rem; opacity: .7 }
+
+/* the one button */
+.big {
+    display: block; margin: 1.2rem auto .6rem; padding: 1rem 1.2rem; max-width: 30rem;
+    background: var(--purple); color: var(--on-purple); border: 2px solid var(--ink); border-radius: 12px;
+    box-shadow: 4px 4px 0 var(--ink); font-size: clamp(1.05rem, 4vw, 1.45rem); text-decoration: none
+}
+
+.big:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink) }
+
+.big:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink) }
+
+.lost { font-size: 1.3rem; color: var(--ink) }
+
+/* anderes betriebssystem */
+.other { display: inline-block; position: relative; font-size: .75rem }
+
+.other summary { cursor: pointer; padding: .3rem .6rem; list-style: none; text-decoration: underline dotted; opacity: .8 }
+
+.other summary::-webkit-details-marker { display: none }
+
+.other summary::after { content: " ▾" }
+
+.other[open] summary::after { content: " ▴" }
+
+.other nav {
+    position: absolute; z-index: 2; left: 50%; transform: translateX(-50%); width: max-content;
+    display: grid; grid-template-columns: 1fr 1fr; gap: .15rem; padding: .4rem; text-align: left;
+    background: var(--card); border: 2px solid var(--ink); border-radius: 10px; box-shadow: 4px 4px 0 var(--ink)
+}
+
+.other a { display: flex; align-items: center; gap: .5rem; padding: .45rem .7rem; border-radius: 6px; color: var(--ink); font-size: .9rem; text-decoration: none }
+
+.other a:hover, .other a[aria-current] { background: var(--purple); color: var(--on-purple) }
+
+.other a svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+
+/* how to, drawn with an edding */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 2rem 0 0; padding: 0; list-style: none; counter-reset: s }
+
+.steps li { counter-increment: s; font-size: .8rem; color: var(--ink) }
+
+.steps p { margin: .3rem 0 0 }
+
+.steps p::before { content: counter(s) ". "; color: var(--purple) }
+
+.draw { display: block; width: 100%; height: auto; fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; font: 13px "JetBrains Mono", monospace }
+
+.draw .red { stroke: var(--red) }
+
+.draw .paper { fill: var(--card) }
+
+.draw text { fill: var(--ink); stroke: none }
+
+.draw text.red { fill: var(--red) }
+
+@media (max-width: 34rem) {
+    .steps { grid-template-columns: 1fr; max-width: 17rem; margin-inline: auto }
+}
+
+/* the ring, bopping */
+footer { width: 100%; margin-top: 1.5rem; overflow: hidden; font-size: .7rem }
+
+footer a { color: inherit }
+
+.sea { display: block; width: 100%; height: 9.5rem; color: var(--ink); fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round }
+
+.bop { transform-box: fill-box; transform-origin: center; animation: bop 1.7s ease-in-out infinite }
+
+.wave { animation: drift 2.6s linear infinite }
+
+@keyframes bop {
+    0%, 100% { transform: translateY(9px) rotate(-10deg) }
+    22% { transform: translateY(-17px) rotate(5deg) scale(1.05, .95) }
+    48% { transform: translateY(7px) rotate(11deg) scale(.96, 1.04) }
+    74% { transform: translateY(-11px) rotate(-4deg) }
+}
+
+@keyframes drift { to { transform: translateX(-80px) } }
+
+@media (prefers-reduced-motion: reduce) { .bop, .wave { animation: none } }
