@@ -236,7 +236,7 @@ footer { position: relative; width: 100%; padding-top: 2rem; overflow: clip visi
 
 .asleep .calm, .asleep .zzz { display: inline }
 
-.asleep .bop { animation: none; transform: translateY(26px) rotate(-16deg) }
+.asleep .bop { animation: none; transform: translateY(20px) rotate(-16deg) }
 
 .asleep .zzz text:nth-child(-n+3) { animation: zzz 4s ease-in-out infinite }
 
