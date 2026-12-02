@@ -16,7 +16,8 @@ HINT = "Sec-CH-UA-Platform-Version"  # only chromium tells the os version, and o
 OPEN = ("/up", "/robots.txt", "/favicon.svg", "/zeig.svg")
 NOTICE = 25  # between info and warning, logli knows it
 logging.addLevelName(NOTICE, "NOTICE")
-app.jinja_env.globals.update(ed=edding.ed, rect=edding.rect, circ=edding.circ)
+loc = sum(len(f.read_text().splitlines()) for g in ("*.py", "*.yaml", "templates/*", "static/*.css") for f in here.glob(g))  # the page brags with its own size
+app.jinja_env.globals.update(ed=edding.ed, rect=edding.rect, circ=edding.circ, loc=loc)
 logging.info("boot")
 
 
