@@ -178,6 +178,9 @@ h1 b { color: var(--purple); font-weight: normal }
 
 @keyframes clk { 0%, 37% { opacity: 0 } 39%, 45% { opacity: 1 } 48%, 52% { opacity: 0 } 55%, 92% { opacity: 1 } 100% { opacity: 0 } }
 
+/* five steps (safari on a mac): three and two, not four and a straggler */
+@media screen and (min-width: 34.01rem) { .steps:has(li:nth-child(5)) { grid-template-columns: repeat(6, 1fr) } .steps:has(li:nth-child(5)) li { grid-column: span 2 } .steps:has(li:nth-child(5)) li:nth-child(4) { grid-column: 2 / span 2 } }
+
 @media (max-width: 34rem) {
     .steps { grid-template-columns: 1fr; max-width: 17rem; margin-inline: auto }
     .bar { flex-direction: column; gap: .3rem }
@@ -331,6 +334,7 @@ footer { position: relative; width: 100%; padding-top: 2rem; overflow: clip visi
     .paper-only { display: block; margin: 0 0 3mm; color: var(--ink); font-size: 13pt }
     .paper-only b { color: var(--purple); font-weight: normal }
     .steps { grid-template-columns: repeat(auto-fit, minmax(38mm, 1fr)); max-width: none }
+    .steps:has(li:nth-child(5)) { grid-template-columns: repeat(5, 1fr); gap: 3mm }
     .steps li { break-inside: avoid }
     .other, footer { display: none }
     .how[hidden] { display: block }

@@ -61,6 +61,10 @@ bottle:
   text: Lass dich nicht vom Bösen überwinden, sondern überwinde das Böse mit Gutem.
   ref: Römer 12,21
 
+# asked before the download even starts, per browser
+allow:
+  safari: Safari fragt, ob Downloads erlaubt sind. Auf «Erlauben» klicken.
+
 # where the download shows up, per browser
 browsers:
   chrome: Oben rechts im Fenster erscheint der Download. Klick auf «{file}».

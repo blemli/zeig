@@ -36,7 +36,8 @@
 <summary>so geht's</summary>
 <ol class="steps">
 {% if dl.phone %}<li>{{ draw.store() }}<p>{{ dl.store }}</p></li>
-{% else %}<li>{{ draw.find(browser, ui) }}<p>{{ cfg.browsers[browser] | replace("{file}", dl.file) }}</p></li>{% endif %}
+{% else %}{% if cfg.allow[browser] %}<li>{{ draw.allow() }}<p>{{ cfg.allow[browser] }}</p></li>{% endif %}
+<li>{{ draw.find(browser, ui) }}<p>{{ cfg.browsers[browser] | replace("{file}", dl.file) }}</p></li>{% endif %}
 <li>{{ draw.start(desk.dl) }}<p>{{ dl.start }}</p></li>
 {% if dl.confirm %}<li>{{ draw.confirm() }}<p>{{ dl.confirm }}</p></li>{% endif %}
 <li>{{ draw.code() }}<p>{{ cfg.code }}</p></li>

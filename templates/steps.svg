@@ -30,6 +30,14 @@
 <path class="red" d="{{ ed('M30 144C60 142 92 128 112 102 M96 107L112 102l-2 17') }}"/></svg>
 {% endmacro %}
 
+{% macro allow() %}
+<svg class="draw" viewBox="0 0 240 160" aria-hidden="true">
+<path class="paper" d="{{ ed(rect(16, 14, 208, 104, 14)) }}"/>
+<path d="{{ ed('M32 36h150') }}"/><path stroke-width="2.5" d="{{ ed('M32 54h172 M32 66h112 M16 86h208') }}"/>
+<path class="link" d="{{ ed('M106 102h44 M168 102h34') }}"/>
+<path class="red" d="{{ ed('M230 156c-2-20-14-33-38-43 M207 110L192 113l8 13') }}"/></svg>
+{% endmacro %}
+
 {% macro store() %}
 <svg class="draw" viewBox="0 0 240 160" aria-hidden="true">
 <path class="paper" d="{{ ed(rect(46, 8, 148, 144, 16)) }}"/><use href="#ring" x="62" y="26" width="44" height="44"/>
