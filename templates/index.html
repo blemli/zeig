@@ -73,5 +73,6 @@
 (tick = () => { const n = new Date(), t = n.toLocaleTimeString("de-CH", {hour: "2-digit", minute: "2-digit"}), d = o => n.toLocaleDateString("de-CH", o).replace(/\.$/, "") + " " + t
   const f = {t, wt: d({weekday: "short"}), dt: d({day: "numeric", month: "short"})}
   document.querySelectorAll("[data-clk]").forEach(e => e.textContent = f[e.dataset.clk]) })(); setInterval(tick, 5000)</script>
+<script>addEventListener("click", e => document.querySelectorAll("details[open]").forEach(d => d.contains(e.target) || (d.open = false)))</script>
 </body>
 </html>

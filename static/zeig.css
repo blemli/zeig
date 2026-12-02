@@ -4,15 +4,15 @@
 :root {
     color-scheme: light dark;
     --bg: #f9f9f9; --stripe: #efefef; --fg: #444; --ink: #111; --purple: #8c1ac4; --on-purple: #fff;
-    --card: #fff; --line: #ccc; --red: #e01b24;
+    --card: #fff; --line: #ccc; --red: #e01b24; --shadow: #111; --pen: 4;
     /* the drawn desktop */
     --win: #fbfbfb; --wt: #222; --bar: #ffffffb0; --mut: #c4c4c4; --tile: #ffffffcc
 }
 
 @media screen and (prefers-color-scheme: dark) {
     :root {
-        --bg: #1a1a1a; --stripe: #2a2a2a; --fg: #e0e0e0; --ink: #f0f0f0; --purple: #bd5eff; --on-purple: #1a1a1a;
-        --card: #2a2a2a; --line: #444; --red: #ff4a52;
+        --bg: #1a1a1a; --stripe: #202020; --fg: #d0d0d0; --ink: #d6d6d6; --purple: #bd5eff; --on-purple: #1a1a1a;
+        --card: #262626; --line: #444; --red: #ff4a52; --shadow: #000; --pen: 3;
         --win: #2a2a2e; --wt: #eee; --bar: #18181cb0; --mut: #5a5a60; --tile: #ffffff30
     }
 }
@@ -69,7 +69,7 @@ h1 { margin: 2.2rem 0 1.6rem; color: var(--ink); font-size: clamp(1.2rem, 4.5vw,
 
 h1 b { color: var(--purple); font-weight: normal }
 
-.card { position: relative; margin: 0 0 2rem; padding: 1rem; background: var(--card); border: 2px solid var(--ink); border-radius: 14px; box-shadow: 6px 6px 0 var(--ink) }
+.card { position: relative; margin: 0 0 2rem; padding: 1rem; background: var(--card); border: 2px solid var(--ink); border-radius: 14px; box-shadow: 6px 6px 0 var(--shadow) }
 
 /* the card's label sits on its top edge like a tab */
 .card h2 { position: absolute; top: -.85rem; left: 1rem; margin: 0; padding: 0 .6rem; background: var(--ink); color: var(--card); border-radius: 6px; font-size: .85rem; font-weight: normal; line-height: 1.6rem }
@@ -102,12 +102,12 @@ h1 b { color: var(--purple); font-weight: normal }
 .big {
     display: block; padding: 1rem 1.2rem;
     background: var(--purple); color: var(--on-purple); border: 2px solid var(--ink); border-radius: 10px;
-    box-shadow: 4px 4px 0 var(--ink); font-size: clamp(1.05rem, 4vw, 1.45rem); text-decoration: none
+    box-shadow: 4px 4px 0 var(--shadow); font-size: clamp(1.05rem, 4vw, 1.45rem); text-decoration: none
 }
 
-.big:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink) }
+.big:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--shadow) }
 
-.big:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink) }
+.big:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--shadow) }
 
 /* anderes betriebssystem */
 .other { position: relative; flex: none }
@@ -122,7 +122,7 @@ h1 b { color: var(--purple); font-weight: normal }
 
 .other nav {
     position: absolute; z-index: 2; right: 0; top: 1.6rem; width: max-content; padding: .4rem;
-    background: var(--card); border: 2px solid var(--ink); border-radius: 10px; box-shadow: 4px 4px 0 var(--ink)
+    background: var(--card); border: 2px solid var(--ink); border-radius: 10px; box-shadow: 4px 4px 0 var(--shadow)
 }
 
 .other nav, .pick { display: grid; grid-template-columns: 1fr 1fr; gap: .15rem; text-align: left }
@@ -142,7 +142,7 @@ h1 b { color: var(--purple); font-weight: normal }
 
 .steps p::before { content: counter(s) ". "; color: var(--purple) }
 
-.draw { display: block; width: 100%; height: auto; fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; font: 13px "JetBrains Mono", monospace }
+.draw { display: block; width: 100%; height: auto; fill: none; stroke: var(--ink); stroke-width: var(--pen); stroke-linecap: round; stroke-linejoin: round; font: 13px "JetBrains Mono", monospace }
 
 .draw .red { stroke: var(--red) }
 
@@ -240,7 +240,7 @@ footer { position: relative; width: 100%; padding-top: 2rem; overflow: clip visi
 
 .bottle blockquote {
     position: absolute; z-index: 2; top: 1.6rem; left: 50%; transform: translateX(-50%) rotate(-1.5deg); width: min(20rem, 88%); margin: 0; padding: .6rem .9rem;
-    background: var(--card); color: var(--ink); border: 2px solid var(--ink); border-radius: 3px 12px 4px 10px; box-shadow: 4px 4px 0 var(--ink); font-size: .8rem
+    background: var(--card); color: var(--ink); border: 2px solid var(--ink); border-radius: 3px 12px 4px 10px; box-shadow: 4px 4px 0 var(--shadow); font-size: .8rem
 }
 
 .bottle cite { display: block; margin-top: .3rem; color: var(--purple); font-style: normal; font-size: .7rem }
