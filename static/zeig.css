@@ -9,7 +9,7 @@
     --win: #fbfbfb; --wt: #222; --bar: #ffffffb0; --mut: #c4c4c4; --tile: #ffffffcc
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
     :root {
         --bg: #1a1a1a; --stripe: #2a2a2a; --fg: #e0e0e0; --ink: #f0f0f0; --purple: #bd5eff; --on-purple: #1a1a1a;
         --card: #2a2a2a; --line: #444; --red: #ff4a52;
@@ -33,7 +33,7 @@
 .w-omarchy { --a: #eff1f5; --b: #8839ef; --c: #ccd0da; --d: #1e66f5 }
 .w-android { --a: #f3edf7; --b: #d0bcff; --c: #ffd8e4; --d: #b8e0d2 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
     .w-win11 { --a: #05070f; --b: #0a2f8f; --c: #1560d8; --d: #49a0ff }
     .w-win10 { --a: #062a66; --b: #1a7fd4; --c: #7fd0ff; --d: #03112e }
     .w-mac26, .w-iphone { --a: #071a3d; --b: #0b3f9e; --c: #2f7fe6; --d: #020814 }
@@ -273,4 +273,27 @@ footer { position: relative; width: 100%; overflow: hidden; font-size: .7rem }
 @media (prefers-reduced-motion: reduce) {
     .bop, .wave, .bottle summary, .bottle svg, .ptr, .clk, .hop, .pulse, .fish, .deep * { animation: none }
     .bottle summary { left: 12% }
+}
+
+/* print mode: one sheet of paper to put next to the keyboard. always light, nothing moves, nothing swims */
+.paper-only { display: none }
+
+@media print {
+    @page { margin: 14mm }
+    body { background: none; font-size: 10pt }
+    header, main { max-width: none; padding-inline: 0 }
+    h1 { margin: 0 0 6mm; font-size: 20pt }
+    .card { margin-bottom: 7mm; box-shadow: none; break-inside: avoid }
+    .card h2, .draw .go, .pv svg { print-color-adjust: exact; -webkit-print-color-adjust: exact }
+    .pv svg { width: 62%; margin: 0 auto }
+    .pv.phone svg { width: 22% }
+    .big { padding: 3mm; background: none; color: var(--ink); box-shadow: none; font-size: 14pt }
+    .big::before { content: "→ " }
+    .paper-only { display: block; margin: 0 0 3mm; color: var(--ink); font-size: 13pt }
+    .paper-only b { color: var(--purple); font-weight: normal }
+    .steps { grid-template-columns: repeat(auto-fit, minmax(38mm, 1fr)); max-width: none }
+    .steps li { break-inside: avoid }
+    .other, footer, header a:last-child { display: none }
+    * { animation: none !important }
+    .clk { opacity: 1 }
 }
