@@ -43,13 +43,14 @@
 {% endif %}
 </main>
 <footer>
-<svg class="sea" viewBox="0 0 1600 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<g transform="translate(800 62)"><g class="bop"><g class="ed">
+<svg class="sea" viewBox="0 0 300 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<g transform="translate(150 62)"><g class="bop"><g class="ed">
 <circle r="50" fill="var(--card)" stroke-width="7"/>
 <circle r="35.5" stroke="var(--red)" stroke-width="24" stroke-dasharray="21 34.76" transform="rotate(33)"/>
 <circle r="50" stroke-width="7"/><circle r="21" fill="var(--bg)" stroke-width="7"/>
 </g></g></g>
-<g class="wave"><path class="ed" d="M-100 108{% for i in range(23) %}q20-16 40 0t40 0{% endfor %}V160H-100z" fill="var(--bg)" stroke-width="6"/></g>
+{% set wave %}M-2100 108{% for i in range(56) %}q20-16 40 0t40 0{% endfor %}{% endset %}
+<g class="wave ed"><path d="{{ wave }}V150H-2100z" fill="var(--bg)" stroke="none"/><path d="{{ wave }}" stroke-width="6"/></g>
 </svg>
 <p><a href="https://problem.li">problemli</a></p>
 </footer>
