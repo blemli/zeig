@@ -230,7 +230,7 @@ footer { position: relative; width: 100%; padding-top: 2rem; overflow: clip visi
 }
 
 /* flaschenpost: drifts along the wave, a click stops it and unrolls the note */
-.bottle summary { position: absolute; top: 4.9rem; left: -8rem; width: 7.4rem; list-style: none; cursor: pointer; animation: sail 150s linear 40s infinite }
+.bottle summary { position: absolute; top: 4.9rem; left: -8rem; width: 7.4rem; list-style: none; cursor: pointer; animation: sail 150s linear 15s infinite }
 
 .bottle summary::-webkit-details-marker { display: none }
 
