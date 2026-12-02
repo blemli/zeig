@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import flask, flask_caching, flask_limiter, flask_limiter.util as util, logging, logli, markupsafe, pathlib, re, yaml
+import edding, flask, flask_caching, flask_limiter, flask_limiter.util as util, logging, logli, markupsafe, pathlib, re, yaml
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 app = flask.Flask(__name__)
@@ -14,6 +14,7 @@ BOTS = re.compile(cfg["bots"], re.I)
 BROWSERS = {"edge": "edg", "firefox": "firefox|fxios", "chrome": "chrome|crios|chromium", "safari": "safari"}
 HINT = "Sec-CH-UA-Platform-Version"  # only chromium tells the os version, and only when asked
 OPEN = ("/up", "/robots.txt", "/favicon.svg", "/zeig.svg")
+app.jinja_env.globals.update(ed=edding.ed, rect=edding.rect, circ=edding.circ)
 logging.info("boot")
 
 

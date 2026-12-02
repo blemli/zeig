@@ -10,7 +10,6 @@
 </head>
 <body>
 <svg class="defs" aria-hidden="true"><defs>
-<filter id="ed" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
 <symbol id="ring" viewBox="0 0 1024 1024">{{ icon }}</symbol>
 <symbol id="os-windows" viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></symbol>
 <symbol id="os-mac" viewBox="0 0 24 24"><path d="M12 8C10 6.5 5.5 7 5.5 12c0 4 2.5 8.5 4.5 8.5 1 0 1.2-.5 2-.5s1 .5 2 .5c2 0 4.5-4.5 4.5-8.5 0-5-4.5-5.5-6.5-4zM12 7c0-2 1-3.5 3-4"/></symbol>
@@ -31,29 +30,34 @@
 {% endif %}
 <details class="other"{{ ' open' if not desk }}>
 <summary>anderes Betriebssystem</summary>
-<nav>{% for k, d in cfg.desks.items() if d.menu != false %}<a href="?os={{ k }}"{% if k == key %} aria-current="true"{% endif %}><svg class="ed" viewBox="0 0 24 24"><use href="#os-{{ d.icon or k }}"/></svg>{{ d.name }}</a>{% endfor %}</nav>
+<nav>{% for k, d in cfg.desks.items() if d.menu != false %}<a href="?os={{ k }}"{% if k == key %} aria-current="true"{% endif %}><svg viewBox="0 0 24 24"><use href="#os-{{ d.icon or k }}"/></svg>{{ d.name }}</a>{% endfor %}</nav>
 </details>
 {% if desk %}
+{% set ui = {"mac": "mac", "windows": "win"}.get(desk.dl, {"ubuntu": "gnome", "omarchy": "none"}.get(key, "win")) %}
 <ol class="steps">
 {% if dl.phone %}<li>{{ draw.store() }}<p>{{ dl.store }}</p></li>
-{% else %}<li>{{ draw.find(browser) }}<p>{{ cfg.browsers[browser] | replace("{file}", dl.file) }}</p></li>{% endif %}
-<li>{{ draw.start(dl.phone) }}<p>{{ dl.start }}</p></li>
+{% else %}<li>{{ draw.find(browser, ui) }}<p>{{ cfg.browsers[browser] | replace("{file}", dl.file) }}</p></li>{% endif %}
+<li>{{ draw.start(desk.dl) }}<p>{{ dl.start }}</p></li>
 <li>{{ draw.code() }}<p>{{ cfg.code }}</p></li>
 </ol>
 {% endif %}
 </main>
 <footer>
-<svg class="sea" viewBox="0 0 300 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-<g transform="translate(150 62)"><g class="bop"><g class="ed">
-<circle r="50" fill="var(--card)" stroke-width="7"/>
-<circle r="35.5" stroke="var(--red)" stroke-width="24" stroke-dasharray="21 34.76" transform="rotate(33)"/>
-<circle r="50" stroke-width="7"/><circle r="21" fill="var(--bg)" stroke-width="7"/>
-</g></g></g>
-{% set wave %}M-2100 108{% for i in range(56) %}q20-16 40 0t40 0{% endfor %}{% endset %}
-<g class="wave ed"><path d="{{ wave }}V150H-2100z" fill="var(--bg)" stroke="none"/><path d="{{ wave }}" stroke-width="6"/></g>
+<svg class="sea" viewBox="0 0 300 150" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<g transform="translate(205 62)"><g class="bop">
+<path d="{{ ed(circ(0, 0, 50)) }}" fill="var(--card)" stroke-width="7"/>
+<path d="{{ ed(circ(0, 0, 35.5)) }}" stroke="var(--red)" stroke-width="24" stroke-dasharray="21 34.8" stroke-linecap="butt" transform="rotate(33)"/>
+<path d="{{ ed(circ(0, 0, 50)) }}" stroke-width="7"/><path d="{{ ed(circ(0, 0, 21)) }}" fill="var(--bg)" stroke-width="7"/>
+</g></g>
+{% set wave %}M-2400 108{% for i in range(36) %}q20-16 40 0t40 0{% endfor %}{% endset %}
+<g class="wave"><path d="{{ wave }}V150H-2400z" fill="var(--bg)" stroke="none"/><path d="{{ wave }}" stroke-width="6"/></g>
 </svg>
 <p><a href="https://problem.li">problemli</a></p>
 </footer>
 {% if key in ("mac26", "mac15") %}<script>if (navigator.maxTouchPoints > 1 && !location.search) location.replace("?os=iphone")  // an ipad says it is a mac</script>{% endif %}
+<script>/* easter egg: the drawn clocks tell the real time */
+(tick = () => { const n = new Date(), t = n.toLocaleTimeString("de-CH", {hour: "2-digit", minute: "2-digit"}), d = o => n.toLocaleDateString("de-CH", o).replace(/\.$/, "") + " " + t
+  const f = {t, wt: d({weekday: "short"}), dt: d({day: "numeric", month: "short"})}
+  document.querySelectorAll("[data-clk]").forEach(e => e.textContent = f[e.dataset.clk]) })(); setInterval(tick, 5000)</script>
 </body>
 </html>

@@ -1,37 +1,70 @@
-{# install instructions, drawn with an edding. one macro per step #}
-{% macro find(browser) %}
-<svg class="draw" viewBox="0 0 240 160" aria-hidden="true"><g class="ed">
-<rect x="8" y="10" width="224" height="140" rx="10" class="paper"/><path d="M8 42h224"/>
-{% if browser == "safari" %}<path d="M20 26h.1M32 26h.1M44 26h.1"/><rect x="62" y="19" width="104" height="15" rx="7"/>
-<circle cx="190" cy="26" r="9"/><path d="M190 21v9m-4-4 4 4 4-4"/><path d="M212 30v-9m-4 3 4-4 4 4M206 33h12"/>
-{% else %}<rect x="20" y="19" width="140" height="15" rx="7"/><path d="M190 18v11m-5-5 5 5 5-5M181 34h18"/>
-{% if browser == "firefox" %}<path d="M210 21h12M210 27h12M210 33h12"/>{% elif browser == "edge" %}<path d="M208 27h.1M215 27h.1M222 27h.1"/>{% else %}<path d="M217 20v.1M217 27v.1M217 34v.1"/>{% endif %}
+{# install instructions, drawn with an edding (edding.py bakes the wobble). one macro per step.
+   ui = whose window buttons: mac | win | gnome | none #}
+{% macro find(browser, ui) %}
+<svg class="draw" viewBox="0 0 240 160" aria-hidden="true">
+<path class="paper" d="{{ ed(rect(6, 8, 228, 146, 9)) }}"/>
+{% if browser == "safari" %}
+<path d="{{ ed('M6 40h228 M18 24h.1 M29 24h.1 M40 24h.1', rect(70, 16, 92, 16, 8), circ(182, 24, 8), 'M182 19.5v8m-3.5-3.5 3.5 3.5 3.5-3.5', rect(202, 17, 13, 13, 2)) }}"/>
+<path class="paper" d="{{ ed(rect(112, 48, 116, 50, 7), 'M176 48l6-7 6 7') }}"/>
+<path d="{{ ed('M122 60h10l6 6v20h-16z M148 68h66 M148 80h40') }}"/>
+{% else %}
+{% set t = 46 if ui == "mac" else 14 %}
+<path d="{{ ed('M6 30H%d v-12q0-4 4-4h48q4 0 4 4v12H234 M6 56h228' % t, rect(16, 36, 126, 14, 7)) }}"/>
+{% if ui == "mac" %}<path d="{{ ed('M16 19h.1 M26 19h.1 M36 19h.1') }}"/>
+{% elif ui == "win" %}<path d="{{ ed('M188 19h8', rect(203, 15, 8, 8), 'M218 15l8 8m0-8-8 8') }}"/>
+{% elif ui == "gnome" %}<path d="{{ ed(circ(221, 19, 6.5), 'M218.5 16.5l5 5m0-5-5 5') }}"/>{% endif %}
+{% if browser == "firefox" %}
+<path d="{{ ed('M190 37v9m-4-4 4 4 4-4 M183 50h14 M209 38h13 M209 43h13 M209 48h13') }}"/>
+<path class="paper" d="{{ ed(rect(100, 64, 128, 44, 7), 'M184 64l6-7 6 7') }}"/>
+<path d="{{ ed('M110 72h10l6 6v20h-16z M136 80h52 M136 91h34', circ(212, 86, 6)) }}"/>
+{% elif browser == "edge" %}
+<path d="{{ ed('M186 37v9m-4-4 4 4 4-4 M179 50h14 M208 43h.1 M215 43h.1 M222 43h.1') }}"/>
+<path class="paper" d="{{ ed(rect(92, 62, 136, 62, 5)) }}"/>
+<path d="{{ ed('M102 74h50 M102 86h9l5 5v18h-14z M126 92h84') }}"/><path class="link" d="{{ ed('M126 105h50') }}"/>
+{% else %}
+<path d="{{ ed('M176 37v9m-4-4 4 4 4-4 M169 50h14', circ(198, 43, 6), 'M218 37v.1 M218 43v.1 M218 49v.1') }}"/>
+<path class="paper" d="{{ ed(rect(104, 62, 124, 46, 7)) }}"/>
+<path d="{{ ed('M114 72h10l6 6v20h-16z M140 80h72 M140 91h40') }}"/>
 {% endif %}
-<rect x="104" y="50" width="120" height="48" rx="7" class="paper"/><path d="M116 62h12l6 6v18h-18zM144 68h66M144 80h42"/>
-</g><g class="ed red"><path d="M40 136c34-2 70-18 96-46M112 88l26-2 2 26"/></g></svg>
+{% endif %}
+<path class="red" d="{{ ed('M30 144C60 142 92 128 112 102 M96 107L112 102l-2 17') }}"/></svg>
 {% endmacro %}
 
 {% macro store() %}
-<svg class="draw" viewBox="0 0 240 160" aria-hidden="true"><g class="ed">
-<rect x="46" y="8" width="148" height="144" rx="16" class="paper"/><use href="#ring" x="62" y="26" width="44" height="44"/>
-<path d="M118 36h58M118 50h36"/><rect x="62" y="88" width="116" height="34" rx="17"/><path d="M120 97v14m-6-6 6 6 6-6"/>
-</g><g class="ed red"><path d="M14 150c12-18 26-30 44-38M38 108l22 4-6 22"/></g></svg>
+<svg class="draw" viewBox="0 0 240 160" aria-hidden="true">
+<path class="paper" d="{{ ed(rect(46, 8, 148, 144, 16)) }}"/><use href="#ring" x="62" y="26" width="44" height="44"/>
+<path d="{{ ed('M118 36h58 M118 50h36', rect(62, 88, 116, 34, 17), 'M120 97v14m-6-6 6 6 6-6') }}"/>
+<path class="red" d="{{ ed('M14 150c12-18 26-30 44-38 M38 108l22 4-6 22') }}"/></svg>
 {% endmacro %}
 
-{% macro start(phone) %}
-<svg class="draw" viewBox="0 0 240 160" aria-hidden="true"><g class="ed">
-{% if phone %}<rect x="80" y="20" width="80" height="80" rx="18" class="paper"/><use href="#ring" x="94" y="34" width="52" height="52"/>
-{% else %}<path d="M76 14h56l28 28v96H76z" class="paper"/><path d="M132 14v28h28"/><use href="#ring" x="92" y="60" width="52" height="52"/>{% endif %}
-<path d="M150 98l12 40 9-14 16 4z" class="paper"/>
-</g><g class="ed red"><path d="M190 60l14-10M196 78h18M186 44l6-16"/></g>
-{% if not phone %}<text x="20" y="96" font-size="30" class="ed">2×</text>{% endif %}</svg>
+{% macro start(os) %}
+<svg class="draw" viewBox="0 0 240 160" aria-hidden="true">
+{% if os in ("android", "iphone") %}
+<path class="paper" d="{{ ed(rect(80, 20, 80, 80, 18)) }}"/><use href="#ring" x="94" y="34" width="52" height="52"/>
+<path class="paper" d="{{ ed('M150 98l12 40 9-14 16 4z') }}"/><path class="red" d="{{ ed('M190 60l14-10 M196 78h18 M186 44l6-16') }}"/>
+{% elif os == "mac" %}
+<path class="paper" d="{{ ed(rect(14, 12, 150, 106, 9)) }}"/><path d="{{ ed('M14 34h150 M26 23h.1 M37 23h.1 M48 23h.1') }}"/>
+<use href="#ring" x="66" y="46" width="46" height="46"/><text x="24" y="80" font-size="24">2×</text>
+<path class="paper" d="{{ ed('M106 82l10 32 7-11 13 3z') }}"/>
+<path class="paper" d="{{ ed(rect(118, 98, 112, 54, 8)) }}"/><path d="{{ ed('M130 112h66', rect(128, 126, 40, 16, 8)) }}"/>
+<path class="go" d="{{ ed(rect(176, 126, 44, 16, 8)) }}"/><path class="red" d="{{ ed('M226 64c4 18-4 38-18 54 M205 100l3 18 17-6') }}"/>
+{% elif os == "linux" %}
+<path class="paper" d="{{ ed('M18 30h38l20 20v80H18z') }}"/><path d="{{ ed('M56 30v20h20') }}"/><use href="#ring" x="26" y="68" width="42" height="42"/>
+<path class="paper" d="{{ ed(rect(92, 34, 134, 104, 6)) }}"/><path d="{{ ed('M104 52h70 M104 70h92 M104 124h58') }}"/>
+<path class="go" d="{{ ed(rect(98, 84, 122, 24, 4)) }}"/>
+<path class="paper" d="{{ ed('M78 58l10 32 7-11 13 3z') }}"/><path class="red" d="{{ ed('M232 150c2-16-2-26-12-36 M218 132l2-18 17 4') }}"/>
+{% else %}
+<path class="paper" d="{{ ed('M82 14h50l26 26v96H82z') }}"/><path d="{{ ed('M132 14v26h26') }}"/><use href="#ring" x="96" y="52" width="48" height="48"/>
+<text x="120" y="126" font-size="15" text-anchor="middle">.exe</text><text x="22" y="92" font-size="28">2×</text>
+<path class="paper" d="{{ ed('M150 92l12 40 9-14 16 4z') }}"/><path class="red" d="{{ ed('M190 56l14-10 M196 74h18 M186 40l6-16') }}"/>
+{% endif %}</svg>
 {% endmacro %}
 
 {% macro code() %}
-<svg class="draw" viewBox="0 0 240 160" aria-hidden="true"><g class="ed">
-<rect x="14" y="58" width="212" height="88" rx="10" class="paper"/>
-{% for i in range(8) %}<rect x="{{ 26 + i * 24 }}" y="84" width="19" height="28"/>{% endfor %}
-<path d="M150 46l-12 14 26-8M100 8h126v40H100z" class="paper"/>
-</g><text x="112" y="35" font-size="18" class="ed">4 7 1 1 …</text>
-<text x="29" y="106" font-size="22" class="ed red">{% for d in "4711" %}<tspan x="{{ 29 + loop.index0 * 24 }}">{{ d }}</tspan>{% endfor %}</text></svg>
+<svg class="draw" viewBox="0 0 240 160" aria-hidden="true">
+<path class="paper" d="{{ ed(rect(14, 58, 212, 88, 10)) }}"/>
+<path d="{% for i in range(8) %}{{ ed(rect(26 + i * 24, 84, 19, 28)) }}{% endfor %}"/>
+<path class="paper" d="{{ ed('M150 46l-12 14 26-8', rect(100, 8, 126, 40)) }}"/>
+<text x="112" y="35" font-size="18">4 7 1 1 …</text>
+<text y="106" font-size="22" class="red">{% for d in "4711" %}<tspan x="{{ 29 + loop.index0 * 24 }}">{{ d }}</tspan>{% endfor %}</text></svg>
 {% endmacro %}

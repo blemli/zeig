@@ -59,8 +59,6 @@ h1 b { color: var(--purple); font-weight: normal }
 
 .defs { position: absolute; width: 0; height: 0 }
 
-.ed { filter: url(#ed) }
-
 /* preview */
 .pv { margin: 0 auto }
 
@@ -119,6 +117,10 @@ h1 b { color: var(--purple); font-weight: normal }
 
 .draw .red { stroke: var(--red) }
 
+.draw .go { fill: var(--purple) }
+
+.draw .link { stroke: var(--purple) }
+
 .draw .paper { fill: var(--card) }
 
 .draw text { fill: var(--ink); stroke: none }
@@ -136,13 +138,9 @@ footer a { color: inherit }
 
 .sea { display: block; width: 100%; height: 9.5rem; overflow: visible; color: var(--ink); fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round }
 
-.bop { transform-box: fill-box; transform-origin: center; animation: bop 1.7s ease-in-out infinite }
+.bop { transform-box: fill-box; transform-origin: center; animation: bop 6s ease-in-out infinite }
 
-.wave { animation: drift 2.6s linear infinite }
-
-.wave.ed { filter: none }
-
-.wave path { filter: url(#ed) }
+.wave { animation: drift 9s linear infinite }
 
 @keyframes bop {
     0%, 100% { transform: translateY(9px) rotate(-10deg) }
