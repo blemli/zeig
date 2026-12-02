@@ -17,7 +17,7 @@
 {% for x, y, r in ((200, 120, 7), (214, 84, 4), (410, 150, 6), (398, 104, 9), (300, 190, 5)) %}<path class="bub" style="animation-delay: -{{ loop.index * 1.3 }}s" d="{{ ed(circ(x, y, r), amp=0.5) }}"/>{% endfor %}
 {% for x in (86, 112, 470, 500, 528) %}<path class="alga" style="animation-delay: -{{ loop.index * 0.7 }}s" stroke-width="7" d="{{ ed("M%d 304q-16-22 0-44q16-22 0-44q-16-22 0-%d" % (x, 30 + loop.index * 7)) }}"/>{% endfor %}
 <g transform="translate(300 262) rotate(-7) scale(1 .42)" stroke-width="9">
-<path class="paper" d="{{ ed(circ(0, 0, 92)) }}"/><path d="{{ ed(circ(0, 0, 66)) }}" stroke="var(--red)" stroke-width="44" stroke-dasharray="40 63.7" stroke-linecap="butt" transform="rotate(20)"/>
+<path class="paper" d="{{ ed(circ(0, 0, 92)) }}"/><path d="{{ ed(circ(0, 0, 66)) }}" stroke="var(--purple)" stroke-width="44" stroke-dasharray="40 63.7" stroke-linecap="butt" transform="rotate(20)"/>
 <path d="{{ ed(circ(0, 0, 92)) }}"/><path d="{{ ed(circ(0, 0, 40)) }}" fill="var(--bg)"/></g>
 <path class="alga" stroke-width="6" d="{{ ed("M292 250q-12-18 0-36q12-18 0-36") }}"/>
 <path class="sand" d="{{ ed("M-10 300C90 286 190 312 300 298C410 284 510 312 610 296V350H-10z") }}"/>

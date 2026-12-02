@@ -21,7 +21,6 @@
 <symbol id="os-iphone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 5h2"/></symbol>
 </defs></svg>
 {% macro oslinks() %}{% for k, d in cfg.desks.items() if d.menu != false %}<a href="?os={{ k }}"{% if k == key %} aria-current="true"{% endif %}><svg viewBox="0 0 24 24"><use href="#os-{{ d.icon or k }}"/></svg>{{ d.name }}</a>{% endfor %}{% endmacro %}
-<header><a class="mark" href="/"><svg viewBox="0 0 24 24"><use href="#ring"/></svg>zeig</a><a href="https://problem.li">problemli</a></header>
 <main>
 <h1><b>zeig</b> den patienten<br>anstatt ihn zu beschreiben</h1>
 {% if desk %}
@@ -55,7 +54,7 @@
 <g transform="translate(195 62)"><circle class="hit" r="56" stroke="none"/>
 <g class="bop"><g class="dunk"><circle r="72" stroke-opacity=".01"/>
 <path d="{{ ed(circ(0, 0, 50)) }}" fill="var(--card)" stroke-width="7"/>
-<path d="{{ ed(circ(0, 0, 35.5)) }}" stroke="var(--red)" stroke-width="24" stroke-dasharray="21 34.8" stroke-linecap="butt" transform="rotate(33)"/>
+<path d="{{ ed(circ(0, 0, 35.5)) }}" stroke="var(--purple)" stroke-width="24" stroke-dasharray="21 34.8" stroke-linecap="butt" transform="rotate(33)"/>
 <path d="{{ ed(circ(0, 0, 50)) }}" stroke-width="7"/><path d="{{ ed(circ(0, 0, 21)) }}" fill="var(--bg)" stroke-width="7"/>
 </g></g>
 <g class="splash" stroke-width="5">{% for d in ("M-46 40l-14-16", "M-22 34l-7-22", "M0 32v-24", "M22 34l7-22", "M46 40l14-16") %}<path d="{{ ed(d) }}"/>{% endfor %}</g></g>
@@ -67,6 +66,7 @@
 <summary title="Flaschenpost"><svg viewBox="0 0 62 34"><path d="{{ ed(rect(4, 8, 36, 18, 7), "M40 12h10v10h-10", rect(50, 13, 7, 8, 1), amp=0.5) }}"/><path d="{{ ed(rect(11, 13, 20, 8, 2), amp=0.5) }}" stroke-width="2"/></svg></summary>
 <blockquote>«{{ cfg.bottle.text }}»<cite>{{ cfg.bottle.ref }}</cite></blockquote>
 </details>
+<a class="by" href="https://problem.li">problemli</a>
 </footer>
 {% if desk and desk.dl == "mac" %}<script>if (navigator.maxTouchPoints > 1 && !location.search) location.replace("?os=iphone")  // an ipad says it is a mac</script>{% endif %}
 <script>/* easter egg: the drawn clocks tell the real time */
