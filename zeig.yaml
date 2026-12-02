@@ -71,4 +71,4 @@ browsers:
 code: Den Code eingeben, den dir Stephan am Telefon sagt.
 
 # user agents that get a 403
-bots: "bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|slack|discord|embedly|gpt|claude|anthropic|openai|perplexity|bytespider|curl|wget|python|httpx|aiohttp|go-http|java/|okhttp|node-fetch|undici|axios|headless|phantom|selenium|playwright|puppeteer|lighthouse|scrapy|libwww"
+bots: "bot|crawl|scan|engine|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|slack|discord|embedly|gpt|claude|anthropic|openai|perplexity|bytespider|curl|wget|python|httpx|aiohttp|go-http|java/|okhttp|node-fetch|undici|axios|headless|phantom|selenium|playwright|puppeteer|lighthouse|scrapy|libwww"
