@@ -230,7 +230,7 @@ footer { position: relative; width: 100%; padding-top: 2rem; overflow: clip visi
 }
 
 /* flaschenpost: drifts along the wave, a click stops it and unrolls the note */
-.bottle summary { position: absolute; top: 4.9rem; left: -8rem; width: 7.4rem; list-style: none; cursor: pointer; animation: sail 70s linear infinite }
+.bottle summary { position: absolute; top: 4.9rem; left: -8rem; width: 7.4rem; list-style: none; cursor: pointer; animation: sail 150s linear 40s infinite }
 
 .bottle summary::-webkit-details-marker { display: none }
 
@@ -245,7 +245,8 @@ footer { position: relative; width: 100%; padding-top: 2rem; overflow: clip visi
 
 .bottle cite { display: block; margin-top: .3rem; color: var(--purple); font-style: normal; font-size: .7rem }
 
-@keyframes sail { to { left: 100% } }
+/* 70s to cross, then the sea is empty for a while */
+@keyframes sail { 47%, 100% { left: 100% } }
 
 @keyframes rock { from { transform: translateY(-9px) rotate(-80deg) } to { transform: translateY(10px) rotate(-56deg) } }
 
