@@ -72,9 +72,20 @@ h1 b { color: var(--purple); font-weight: normal }
 .card { position: relative; margin: 0 0 2rem; padding: 1rem; background: var(--card); border: 2px solid var(--ink); border-radius: 14px; box-shadow: 6px 6px 0 var(--shadow) }
 
 /* the card's label sits on its top edge like a tab */
-.card h2 { position: absolute; top: -.85rem; left: 1rem; margin: 0; padding: 0 .6rem; background: var(--ink); color: var(--card); border-radius: 6px; font-size: .85rem; font-weight: normal; line-height: 1.6rem }
+.card h2, .how summary { position: absolute; top: -.85rem; left: 1rem; margin: 0; padding: 0 .6rem; background: var(--ink); color: var(--card); border-radius: 6px; font-size: .85rem; font-weight: normal; line-height: 1.6rem }
 
-.card h2 + * { margin-top: .8rem }
+.card h2 + *, .how summary + * { margin-top: .8rem }
+
+/* on phones the steps start folded: the tab becomes a line to tap */
+.how summary { list-style: none; cursor: pointer }
+
+.how summary::-webkit-details-marker { display: none }
+
+.how:not([open]) { padding-block: .7rem }
+
+.how:not([open]) summary { position: static; padding: 0; background: none; color: var(--ink); font-size: 1rem }
+
+.how:not([open]) summary::after { content: " ▾" }
 
 .defs { position: absolute; width: 0; height: 0 }
 
@@ -293,7 +304,7 @@ footer { position: relative; width: 100%; padding-top: 2rem; overflow: clip visi
     main { max-width: none; padding-inline: 0 }
     h1 { margin: 0 0 6mm; font-size: 20pt }
     .card { margin-bottom: 7mm; box-shadow: none; break-inside: avoid }
-    .card h2, .draw .go, .pv svg { print-color-adjust: exact; -webkit-print-color-adjust: exact }
+    .card h2, .how summary, .draw .go, .pv svg { print-color-adjust: exact; -webkit-print-color-adjust: exact }
     .pv svg { width: 62%; margin: 0 auto }
     .pv.phone svg { width: 22% }
     .big { padding: 3mm; background: none; color: var(--ink); box-shadow: none; font-size: 14pt }

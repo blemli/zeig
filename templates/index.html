@@ -32,8 +32,8 @@
 <p class="paper-only">Im Browser <b>zeig.problem.li</b> öffnen und auf diesen Knopf klicken:</p>
 <a class="big" href="{{ dl.url }}">{{ cfg.tool }} auf {{ desk.name }} installieren</a>
 </section>
-<section class="card">
-<h2>so geht's</h2>
+<details class="card how" open>
+<summary>so geht's</summary>
 <ol class="steps">
 {% if dl.phone %}<li>{{ draw.store() }}<p>{{ dl.store }}</p></li>
 {% else %}<li>{{ draw.find(browser, ui) }}<p>{{ cfg.browsers[browser] | replace("{file}", dl.file) }}</p></li>{% endif %}
@@ -41,7 +41,8 @@
 {% if dl.confirm %}<li>{{ draw.confirm() }}<p>{{ dl.confirm }}</p></li>{% endif %}
 <li>{{ draw.code() }}<p>{{ cfg.code }}</p></li>
 </ol>
-</section>
+</details>
+<script>if (matchMedia("(max-width: 34rem)").matches) document.querySelector(".how").open = false  // phones: keep the page short, the sea in reach</script>
 {% else %}
 <section class="card">
 <h2>welches gerät hast du?</h2>
@@ -73,6 +74,6 @@
 (tick = () => { const n = new Date(), t = n.toLocaleTimeString("de-CH", {hour: "2-digit", minute: "2-digit"}), d = o => n.toLocaleDateString("de-CH", o).replace(/\.$/, "") + " " + t
   const f = {t, wt: d({weekday: "short"}), dt: d({day: "numeric", month: "short"})}
   document.querySelectorAll("[data-clk]").forEach(e => e.textContent = f[e.dataset.clk]) })(); setInterval(tick, 5000)</script>
-<script>addEventListener("click", e => document.querySelectorAll("details[open]").forEach(d => d.contains(e.target) || (d.open = false)))</script>
+<script>addEventListener("click", e => document.querySelectorAll(".other[open], .bottle[open]").forEach(d => d.contains(e.target) || (d.open = false)))</script>
 </body>
 </html>
