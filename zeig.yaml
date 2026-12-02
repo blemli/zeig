@@ -53,8 +53,8 @@ downloads:
 
 names: {chrome: Chrome, edge: Edge, firefox: Firefox, safari: Safari}
 
-# when stephan picks up (Europe/Zurich, days: 1 = monday). outside of it the sea lies flat and the ring sleeps
-hours: {days: [1, 2, 3, 4, 5], from: 8, to: 18, note: Mo–Fr 8–18 Uhr}
+# when stephan picks up is written once, on problem.li (key "hours"). outside of it the sea lies flat and the ring sleeps
+hours: https://problem.li/problemli.yml
 
 # the message in the bottle
 bottle:

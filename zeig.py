@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import edding, flask, flask_caching, flask_limiter, flask_limiter.util as util, logging, logli, markupsafe, pathlib, re, yaml
+import edding, flask, flask_caching, flask_limiter, flask_limiter.util as util, logging, logli, markupsafe, pathlib, re, urllib.request, yaml
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 app = flask.Flask(__name__)
@@ -17,7 +17,26 @@ OPEN = ("/up", "/robots.txt", "/favicon.svg", "/zeig.svg")
 NOTICE = 25  # between info and warning, logli knows it
 logging.addLevelName(NOTICE, "NOTICE")
 loc = sum(len(f.read_text().splitlines()) for g in ("*.py", "*.yaml", "templates/*", "static/*.css") for f in here.glob(g))  # the page brags with its own size
-app.jinja_env.globals.update(ed=edding.ed, rect=edding.rect, circ=edding.circ, loc=loc)
+DAYS = ["mo", "di", "mi", "do", "fr", "sa", "so"]
+
+
+def hours():
+    """'Mo–Fr 08:00–12:00 & 14:00–18:00' from problem.li -> days '12345', spans '8.0-12.0,14.0-18.0'. unreachable: always awake"""
+    if h := cache.get("hours"): return h
+    h = {"note": "", "days": "", "spans": ""}
+    try:
+        note = yaml.safe_load(urllib.request.urlopen(cfg["hours"], timeout=3).read())["hours"]
+        a, b = re.match(r"(\w\w)(?:\s*[–-]\s*(\w\w))?", note.lower()).groups()
+        days = "".join(str(i + 1) for i in range(DAYS.index(a), DAYS.index(b or a) + 1))
+        spans = ",".join("%s-%s" % (int(p) + int(q) / 60, int(r) + int(t) / 60) for p, q, r, t in re.findall(r"(\d+):(\d\d)\s*[–-]\s*(\d+):(\d\d)", note))
+        h = {"note": note, "days": days, "spans": spans}
+    except Exception as e:
+        logging.warning("hours: %r", e)
+    cache.set("hours", h, 3600 if h["days"] else 300)
+    return h
+
+
+app.jinja_env.globals.update(ed=edding.ed, rect=edding.rect, circ=edding.circ, loc=loc, hours=hours)
 logging.info("boot")
 
 

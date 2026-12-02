@@ -12,10 +12,11 @@ knows windows 7, 10 + 11, macos from big sur to tahoe, ubuntu, zorin, mint, omar
 
 ## why this app is fresh and hot
 
-- one flask file, 98 lines, no database
+- one flask file, 117 lines, no database
 - no images: every desktop, wallpaper and instruction is a hand-written svg
 - `edding.py` wobbles every line on the server, so firefox and safari draw the same hand
 - javascript only in one-liners: an ipad claiming to be a mac, steps that wait for the click, the sleeping sea, the easter egg. without it the page still works
+- the opening hours are written once, on problem.li: zeig reads `problemli.yml` and parses "Mo–Fr 08:00–12:00 & 14:00–18:00"
 - the backend is a yaml file: `zeig.yaml` holds every link and every sentence
 - os version without asking the user: chromium is told to send it (`Critical-CH`)
 - lossy udp logging to logli, rate-limited, cached per desktop + browser

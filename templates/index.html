@@ -52,7 +52,7 @@ document.querySelector(".big").addEventListener("click", () => { how.hidden = fa
 </section>
 {% endif %}
 </main>
-<footer data-days="{{ cfg.hours.days | join }}" data-from="{{ cfg.hours.from }}" data-to="{{ cfg.hours.to }}">
+{% set h = hours() %}<footer data-days="{{ h.days }}" data-spans="{{ h.spans }}">
 <svg class="sea" viewBox="0 0 300 200" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
 <g transform="translate(195 72)"><circle class="hit" r="56" stroke="none"/>
 <g class="bop"><g class="dunk"><circle r="72" stroke-opacity=".01"/>
@@ -60,7 +60,7 @@ document.querySelector(".big").addEventListener("click", () => { how.hidden = fa
 <path d="{{ ed(circ(0, 0, 35.5)) }}" stroke="var(--purple)" stroke-width="24" stroke-dasharray="21 34.8" stroke-linecap="butt" transform="rotate(33)"/>
 <path d="{{ ed(circ(0, 0, 50)) }}" stroke-width="7"/><path d="{{ ed(circ(0, 0, 21)) }}" fill="var(--bg)" stroke-width="7"/>
 </g></g>
-<g class="zzz" stroke="none" fill="currentColor"><text x="34" y="-40" font-size="13">z</text><text x="48" y="-56" font-size="17">z</text><text x="66" y="-76" font-size="22">z</text><text x="-70" y="30" font-size="11" text-anchor="end">{{ cfg.hours.note }}</text></g>
+<g class="zzz" stroke="none" fill="currentColor"><text x="34" y="-40" font-size="13">z</text><text x="48" y="-56" font-size="17">z</text><text x="66" y="-76" font-size="22">z</text><text x="-70" y="30" font-size="11" text-anchor="end">{{ h.note }}</text></g>
 <g class="splash" stroke-width="5">{% for d in ("M-46 40l-14-16", "M-22 34l-7-22", "M0 32v-24", "M22 34l7-22", "M46 40l14-16") %}<path d="{{ ed(d) }}"/>{% endfor %}</g></g>
 <g transform="translate(70 112)"><g class="fish" stroke-width="3.5"><path d="{{ ed("M-14 0q14-12 28 0q-14 12-28 0z M-14 0l-9-7v14z", amp=0.5) }}" fill="var(--card)"/><path d="M7-2h.1"/></g></g>
 {% set wave %}M-2400 108{% for i in range(36) %}q20-16 40 0t40 0{% endfor %}{% endset %}
@@ -78,10 +78,10 @@ document.querySelector(".big").addEventListener("click", () => { how.hidden = fa
 (tick = () => { const n = new Date(), t = n.toLocaleTimeString("de-CH", {hour: "2-digit", minute: "2-digit"}), d = o => n.toLocaleDateString("de-CH", o).replace(/\.$/, "") + " " + t
   const f = {t, wt: d({weekday: "short"}), dt: d({day: "numeric", month: "short"})}
   document.querySelectorAll("[data-clk]").forEach(e => e.textContent = f[e.dataset.clk]) })(); setInterval(tick, 5000)</script>
-<script>/* outside the hours in zeig.yaml the sea goes to sleep */
+<script>/* outside the hours on problem.li the sea goes to sleep */
 const sea = document.querySelector("footer"), nap = () => {
     const z = new Date(new Date().toLocaleString("en-US", {timeZone: "Europe/Zurich"})), h = z.getHours() + z.getMinutes() / 60
-    sea.classList.toggle("asleep", !(sea.dataset.days.includes(z.getDay() || 7) && h >= sea.dataset.from && h < sea.dataset.to))
+    sea.classList.toggle("asleep", !!sea.dataset.days && !(sea.dataset.days.includes(z.getDay() || 7) && sea.dataset.spans.split(",").some(s => h >= s.split("-")[0] && h < s.split("-")[1])))
 }
 nap(); setInterval(nap, 60000)</script>
 <script>addEventListener("click", e => document.querySelectorAll(".other[open], .bottle[open]").forEach(d => d.contains(e.target) || (d.open = false)))</script>
